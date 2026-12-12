@@ -42,6 +42,10 @@
   .red{background:transparent;border:1px solid #ff8a8a;color:#ffd0d0}
   ul{margin:0;padding-left:18px}li{margin:4px 0;font-size:14px}
   select{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(8,15,30,.8);color:#fff;font-size:16px}
+  .vibe{display:flex;gap:8px;margin-top:10px}
+  .vibe button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:#fff;font-size:15px}
+  .vibe button.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+  .vibe button.off{background:#5a2a2a;border-color:#ff8a8a;color:#ffd0d0;font-weight:700}
   #msg{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#16243f;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
   #msg.on{opacity:1}
   .pinbox{max-width:360px;margin:18vh auto 0;text-align:center}
@@ -71,6 +75,7 @@
       <h3>Threads post · posts about 11 AM</h3>
       <textarea id="threads" maxlength="500"></textarea>
       <div class="count"><span id="tc">0</span>/500</div>
+      <div class="vibe"><button id="love">🔥 More like this</button><button id="nope">👎 Not us</button></div>
 
       <h3>Instagram Note · you post this</h3>
       <input id="note" maxlength="60">
@@ -123,6 +128,7 @@ function render(){
   $('threads').value = r.threads; $('tc').textContent = r.threads.length;
   $('note').value = r.note;
   $('hold').textContent = st === 'Hold' ? 'Un-hold' : 'Hold';
+  $('love').className = r.vibe === '🔥' ? 'on' : ''; $('nope').className = r.vibe === '👎' ? 'off' : '';
   $('also').innerHTML = [r.feed && ('Feed: '+r.feed), 'Today carousel at 9 AM', r.stories && ('Stories: '+r.stories), r.video && ('TikTok / Shorts: '+r.video)].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
   $('moveTo').innerHTML = ROWS.map((x,k)=>k===I?'':`<option value="${x.date}">${nice(x.date)}${x.moment?' · '+esc(x.moment):''}</option>`).join('');
   $('moveTo').selectedIndex = Math.min(I, ROWS.length-2);
@@ -154,6 +160,12 @@ $('move').onclick = async () => {
   const r=ROWS[I], to=$('moveTo').value, b=ROWS.find(x=>x.date===to);
   try{ await api({op:'move',date:r.date,to}); [r.threads,b.threads]=[b.threads,r.threads]; [r.note,b.note]=[b.note,r.note]; render(); toast('Swapped with '+nice(to)); }catch(e){ toast(e.message); }
 };
+async function setVibe(v){
+  const r=ROWS[I], next = r.vibe===v ? '' : v;
+  try{ await api({op:'save',date:r.date,vibe:next}); r.vibe=next; render(); toast(next==='🔥'?'Noted: more like this':next==='👎'?'Noted: not our voice':'Cleared'); }catch(e){ toast(e.message); }
+}
+$('love').onclick = () => setVibe('🔥');
+$('nope').onclick = () => setVibe('👎');
 // swipe between days
 let sx=null; document.addEventListener('touchstart',e=>{ if(e.target.closest('textarea,input,select')) return; sx=e.touches[0].clientX; },{passive:true});
 document.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>70){ dx<0?$('next').click():$('prev').click(); } },{passive:true});
