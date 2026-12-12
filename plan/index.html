@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="4Us Plan">
+<meta name="theme-color" content="#080F1E">
+<title>4Us Plan</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png">
+<style>
+  :root{--ice:#9CD9FF;--gold:#FFC65A;--navy:#080F1E;--line:rgba(156,217,255,.22)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:#F5F8FF;font:16px/1.4 -apple-system,system-ui,sans-serif;
+    background:radial-gradient(900px 520px at 8% -120px,rgba(255,198,90,.14),transparent 70%),radial-gradient(900px 600px at 100% 110%,rgba(34,140,255,.18),transparent 70%),var(--navy);
+    padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 20px)}
+  .wrap{max-width:460px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 10px}
+  header img{height:34px}
+  header b{font-size:18px}header b span{color:var(--gold)}
+  .nav{display:flex;align-items:center;gap:8px;margin:6px 0 12px}
+  .nav button{flex:0 0 52px;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(22,36,66,.7);color:#fff;font-size:24px}
+  .nav .mid{flex:1;text-align:center}
+  .mid .d{font-size:22px;font-weight:700}.mid .s{font-size:13px;color:var(--ice)}
+  .card{border-radius:22px;padding:18px;margin-bottom:12px;background:linear-gradient(180deg,rgba(22,36,66,.92),rgba(10,16,32,.94));border:1px solid var(--line)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ice)}
+  .chip.moment{border-color:var(--gold);color:var(--gold)}
+  .chip.hold{background:#5a2a2a;border-color:#ff8a8a;color:#ffd0d0}
+  .chip.ready{background:rgba(60,160,110,.25);border-color:#6fd39b;color:#c9f5dc}
+  .chip.posted{background:rgba(156,217,255,.15)}
+  h3{margin:12px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ice)}
+  textarea,input{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(8,15,30,.6);color:#fff;font:16px/1.4 inherit;font-family:inherit}
+  textarea{min-height:130px;resize:vertical}
+  .count{font-size:12px;color:var(--ice);text-align:right;margin-top:4px}
+  .row{display:flex;gap:8px;margin-top:10px}
+  .btn{flex:1;padding:14px;border:0;border-radius:14px;font-weight:700;font-size:16px}
+  .gold{background:var(--gold);color:var(--navy)}
+  .ghost{background:transparent;border:1px solid var(--line);color:#fff}
+  .red{background:transparent;border:1px solid #ff8a8a;color:#ffd0d0}
+  ul{margin:0;padding-left:18px}li{margin:4px 0;font-size:14px}
+  select{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(8,15,30,.8);color:#fff;font-size:16px}
+  #msg{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#16243f;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #msg.on{opacity:1}
+  .pinbox{max-width:360px;margin:18vh auto 0;text-align:center}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/img/6370b8c1b9.webp" alt="4Us"><b>4Us <span>Plan</span></b><span style="width:34px"></span></header>
+
+  <section id="pinBox" class="pinbox card" hidden>
+    <p>Enter your Drop PIN once. It stays saved on this phone.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <div class="row"><button class="btn gold" id="savePin">Open</button></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="nav">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <div class="mid"><div class="d" id="dTitle">…</div><div class="s" id="dSub"></div></div>
+      <button id="next" aria-label="Next day">›</button>
+    </div>
+
+    <div class="card">
+      <div class="chips" id="chips"></div>
+
+      <h3>Threads post · posts about 11 AM</h3>
+      <textarea id="threads" maxlength="500"></textarea>
+      <div class="count"><span id="tc">0</span>/500</div>
+
+      <h3>Instagram Note · you post this</h3>
+      <input id="note" maxlength="60">
+      <div class="row"><button class="btn ghost" id="copyNote">Copy Note</button></div>
+
+      <div class="row">
+        <button class="btn gold" id="save">Save</button>
+        <button class="btn red" id="hold">Hold</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Move this post to another day</h3>
+      <select id="moveTo"></select>
+      <div class="row"><button class="btn ghost" id="move">Swap with that day</button></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Also going out this day</h3>
+      <ul id="also"></ul>
+    </div>
+
+    <div class="row"><button class="btn ghost" id="today">Jump to today</button></div>
+    <div class="row"><button class="btn ghost" id="forget" style="font-weight:400;font-size:13px">Change PIN</button></div>
+  </section>
+</div>
+<div id="msg" role="status"></div>
+<script>
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbycAmeoXoLQbf9zC4lv7hCwMNFWp4coS2ZkLdGxXdW1MgIKmqdFk7YbKsf6zFEKEazO/exec';
+const $ = id => document.getElementById(id);
+const store = {get(){try{return localStorage.getItem('4us_drop_pin')||''}catch(e){return ''}}, set(v){try{v?localStorage.setItem('4us_drop_pin',v):localStorage.removeItem('4us_drop_pin')}catch(e){}}};
+let PIN = store.get(), ROWS = [], I = 0;
+
+function toast(t){ const m=$('msg'); m.textContent=t; m.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>m.classList.remove('on'),2200); }
+async function api(body){
+  const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(Object.assign({action:'plan',key:PIN},body))});
+  const j = await r.json(); if(!j.ok) throw new Error(j.error||'failed'); return j;
+}
+function laToday(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()); }
+function nice(d){ const x=new Date(d+'T12:00:00'); return x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  const r = ROWS[I]; if(!r) return;
+  const isToday = r.date === laToday();
+  $('dTitle').textContent = (isToday ? 'Today · ' : '') + nice(r.date);
+  $('dSub').textContent = 'Day ' + (I+1) + ' of ' + ROWS.length + ' · ' + r.phase.replace(/^\d+ · /,'');
+  const st = (r.status||'Ready');
+  $('chips').innerHTML = (r.moment?`<span class="chip moment">${esc(r.moment)}</span>`:'') + `<span class="chip ${st.toLowerCase()}">${esc(st)}</span>`;
+  $('threads').value = r.threads; $('tc').textContent = r.threads.length;
+  $('note').value = r.note;
+  $('hold').textContent = st === 'Hold' ? 'Un-hold' : 'Hold';
+  $('also').innerHTML = [r.feed && ('Feed: '+r.feed), 'Today carousel at 9 AM', r.stories && ('Stories: '+r.stories), r.video && ('TikTok / Shorts: '+r.video)].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('moveTo').innerHTML = ROWS.map((x,k)=>k===I?'':`<option value="${x.date}">${nice(x.date)}${x.moment?' · '+esc(x.moment):''}</option>`).join('');
+  $('moveTo').selectedIndex = Math.min(I, ROWS.length-2);
+  $('prev').disabled = I===0; $('next').disabled = I===ROWS.length-1;
+}
+function goToday(){ const t=laToday(); let k=ROWS.findIndex(x=>x.date>=t); I = k<0 ? ROWS.length-1 : k; render(); }
+
+async function load(){
+  try { const j = await api({op:'list'}); ROWS = j.rows; goToday(); }
+  catch(e){ if(/PIN|locked/.test(e.message)){ PIN=''; store.set(''); show(); } toast(e.message); }
+}
+function show(){ $('pinBox').hidden = !!PIN; $('app').hidden = !PIN; if(PIN) load(); }
+
+$('savePin').onclick = () => { const v=$('pin').value.trim(); if(!v) return; PIN=v; store.set(v); $('pin').value=''; show(); };
+$('forget').onclick = () => { PIN=''; store.set(''); show(); };
+$('prev').onclick = () => { if(I>0){I--;render();} };
+$('next').onclick = () => { if(I<ROWS.length-1){I++;render();} };
+$('today').onclick = goToday;
+$('threads').oninput = () => $('tc').textContent = $('threads').value.length;
+$('copyNote').onclick = async () => { try{ await navigator.clipboard.writeText($('note').value); toast('Note copied'); }catch(e){ $('note').select(); toast('Select and copy'); } };
+$('save').onclick = async () => {
+  const r=ROWS[I]; try{ await api({op:'save',date:r.date,threads:$('threads').value,note:$('note').value}); r.threads=$('threads').value; r.note=$('note').value; toast('Saved'); }catch(e){ toast(e.message); }
+};
+$('hold').onclick = async () => {
+  const r=ROWS[I], next = r.status==='Hold' ? 'Ready' : 'Hold';
+  try{ await api({op:'save',date:r.date,status:next}); r.status=next; render(); toast(next==='Hold'?'On hold: nothing posts this day':'Back on'); }catch(e){ toast(e.message); }
+};
+$('move').onclick = async () => {
+  const r=ROWS[I], to=$('moveTo').value, b=ROWS.find(x=>x.date===to);
+  try{ await api({op:'move',date:r.date,to}); [r.threads,b.threads]=[b.threads,r.threads]; [r.note,b.note]=[b.note,r.note]; render(); toast('Swapped with '+nice(to)); }catch(e){ toast(e.message); }
+};
+// swipe between days
+let sx=null; document.addEventListener('touchstart',e=>{ if(e.target.closest('textarea,input,select')) return; sx=e.touches[0].clientX; },{passive:true});
+document.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>70){ dx<0?$('next').click():$('prev').click(); } },{passive:true});
+show();
+</script>
+</body>
+</html>
