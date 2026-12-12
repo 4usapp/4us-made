@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="4Us Drop">
+<meta name="theme-color" content="#080F1E">
+<title>4Us Drop</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png">
+<style>
+  :root{--ice:#9CD9FF;--gold:#FFC65A;--navy:#080F1E}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#14284a 0%,var(--navy) 60%);color:#EAF6FF;font:17px -apple-system,system-ui,sans-serif;padding:24px}
+  .card{width:min(100%,420px);padding:28px 22px;border-radius:26px;background:rgba(156,217,255,.08);border:1px solid rgba(156,217,255,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:center}
+  h1{margin:0 0 6px;font-size:30px}h1 span{color:var(--gold)}
+  p.sub{margin:0 0 20px;color:var(--ice);font-size:15px}
+  label.pick{display:block;padding:20px;border-radius:18px;border:1.5px dashed var(--ice);margin-bottom:14px;cursor:pointer}
+  input[type=text],input[type=password]{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(156,217,255,.3);background:rgba(8,15,30,.6);color:#fff;font-size:16px;margin-bottom:14px}
+  button{width:100%;padding:16px;border:0;border-radius:16px;background:var(--gold);color:var(--navy);font-weight:700;font-size:18px}
+  button:disabled{opacity:.5}
+  #thumbs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+  #thumbs img{width:58px;height:58px;object-fit:cover;border-radius:10px}
+  #msg{margin-top:14px;min-height:22px}
+  .link{background:none;color:var(--ice);font-weight:400;font-size:13px;margin-top:10px;padding:6px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>4Us <span>Drop</span></h1>
+  <section id="pinBox" hidden>
+    <p class="sub">Enter your Drop PIN once. It stays saved on this phone.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <button id="savePin">Save</button>
+  </section>
+  <section id="dropBox" hidden>
+    <p class="sub">Screenshots or a link. It goes straight in.</p>
+    <label class="pick">📸 Choose screenshots<input id="f" type="file" accept="image/*" multiple hidden></label>
+    <div id="thumbs"></div>
+    <input id="link" type="text" placeholder="Paste a link (optional)">
+    <button id="go">Send to 4Us</button>
+    <button class="link" id="forget">Change PIN</button>
+  </section>
+  <div id="msg" role="status"></div>
+</main>
+<script>
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbycAmeoXoLQbf9zC4lv7hCwMNFWp4coS2ZkLdGxXdW1MgIKmqdFk7YbKsf6zFEKEazO/exec';
+const $ = id => document.getElementById(id);
+const store = {get(){try{return localStorage.getItem('4us_drop_pin')||''}catch(e){return ''}}, set(v){try{v?localStorage.setItem('4us_drop_pin',v):localStorage.removeItem('4us_drop_pin')}catch(e){}}};
+let PIN = store.get();
+function show(){ $('pinBox').hidden = !!PIN; $('dropBox').hidden = !PIN; }
+show();
+$('savePin').onclick = () => { const v = $('pin').value.trim(); if (!v) return; PIN = v; store.set(v); $('pin').value=''; $('msg').textContent=''; show(); };
+$('forget').onclick = () => { PIN=''; store.set(''); show(); };
+$('f').onchange = () => { $('thumbs').innerHTML=''; [...$('f').files].slice(0,10).forEach(x=>{const i=new Image();i.src=URL.createObjectURL(x);$('thumbs').appendChild(i);}); };
+function shrink(file){return new Promise((ok,bad)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.88).split(',')[1]);};img.onerror=bad;img.src=URL.createObjectURL(file);});}
+$('go').onclick = async () => {
+  const files=[...$('f').files].slice(0,10), link=$('link').value.trim(), msg=$('msg');
+  if (!files.length && !link) { msg.textContent='Pick a screenshot or paste a link.'; return; }
+  $('go').disabled=true; msg.textContent='Sending…';
+  try {
+    const images=[]; for (const x of files) images.push(await shrink(x));
+    const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({action:'drop',key:PIN,images,link})}).then(r=>r.json());
+    if (r && r.ok) { msg.textContent='✅ Added to 4Us'; $('f').value=''; $('thumbs').innerHTML=''; $('link').value=''; }
+    else { msg.textContent='Not sent: '+((r&&r.error)||'try again'); if (r && r.error==='wrong PIN') { PIN=''; store.set(''); show(); } }
+  } catch(e) { msg.textContent='Not sent. Check your connection and try again.'; }
+  $('go').disabled=false;
+};
+</script>
+</body>
+</html>
