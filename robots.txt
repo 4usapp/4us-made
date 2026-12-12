@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://made.4us.co/sitemap.xml
