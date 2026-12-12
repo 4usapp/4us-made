@@ -18,3 +18,15 @@ li{margin:6px 0}
 .updated{font-size:14px;color:var(--soft);margin:0 0 24px}
 .legal-foot{max-width:760px;margin:0 auto;padding:24px 20px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;gap:18px;flex-wrap:wrap}
 @media (prefers-reduced-motion:no-preference){a{transition:color .15s}}
+/* CUR8 brand pass (Dec 12, 2026): warm glow, gold diamond, ticket edge */
+body{background:radial-gradient(900px 520px at 8% -120px,rgba(255,198,90,.16),transparent 70%),radial-gradient(900px 600px at 100% 110%,rgba(34,140,255,.16),transparent 70%),var(--bg);background-attachment:fixed}
+.legal-top{position:relative;padding-bottom:16px}
+.legal-top::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#ffcf6a,#f08a3c 22%,#9a5cf4 48%,#22b8ff 74%,#d8fbff);opacity:.75}
+.legal-top img{filter:drop-shadow(0 0 14px rgba(255,198,90,.35))}
+h1{display:flex;align-items:center;gap:14px}
+h1::before{content:"";flex:0 0 30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='54 32 18 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23fff5b5'/%3E%3Cstop offset='.3' stop-color='%23ffda6b'/%3E%3Cstop offset='.6' stop-color='%23edaa28'/%3E%3Cstop offset='1' stop-color='%239d5208'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M63 33 Q64.76 39.24 71 41 Q64.76 42.76 63 49 Q61.24 42.76 55 41 Q61.24 39.24 63 33Z' fill='url(%23g)' stroke='%23ffe187' stroke-width='.42'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 4px 12px rgba(240,178,58,.55))}
+h2{border-top:0;position:relative}
+h2::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,207,106,.5),rgba(154,92,244,.35),rgba(34,184,255,.4),transparent)}
+.nf-card{margin:28px auto 0;max-width:440px;padding:30px 22px;border-radius:26px;text-align:center;background:linear-gradient(180deg,rgba(22,36,66,.92),rgba(10,16,32,.94)) padding-box,linear-gradient(135deg,#ffcf6a,#f08a3c 22%,#9a5cf4 48%,#22b8ff 74%,#d8fbff) border-box;border:3px solid transparent}
+.nf-card a.go{display:block;margin-top:16px;padding:15px;border-radius:16px;background:linear-gradient(180deg,#ffd77a,#f0b23a);color:#080f1e;font-weight:800;text-decoration:none}
+.nf-card a.ghost{display:block;margin-top:10px;padding:14px;border-radius:16px;border:1px solid rgba(156,217,255,.35);color:#eaf6ff;text-decoration:none}

@@ -13,8 +13,8 @@
 <style>
   :root{--ice:#9CD9FF;--gold:#FFC65A;--navy:#080F1E}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#14284a 0%,var(--navy) 60%);color:#EAF6FF;font:17px -apple-system,system-ui,sans-serif;padding:24px}
-  .card{width:min(100%,420px);padding:28px 22px;border-radius:26px;background:rgba(156,217,255,.08);border:1px solid rgba(156,217,255,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:center}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 520px at 8% -120px,rgba(255,198,90,.16),transparent 70%),radial-gradient(900px 600px at 100% 110%,rgba(34,140,255,.18),transparent 70%),var(--navy);color:#EAF6FF;font:17px -apple-system,system-ui,sans-serif;padding:24px}
+  .card{position:relative;width:min(100%,420px);padding:28px 22px;border-radius:26px;text-align:center;background:linear-gradient(180deg,rgba(22,36,66,.92),rgba(10,16,32,.94)) padding-box,linear-gradient(135deg,#ffcf6a,#f08a3c 22%,#9a5cf4 48%,#22b8ff 74%,#d8fbff) border-box;border:3px solid transparent;box-shadow:0 30px 80px -30px #1c6fd1aa}.logo{display:block;width:84px;margin:0 auto 6px;filter:drop-shadow(0 0 16px rgba(255,198,90,.4))}.box{display:block;width:120px;height:96px;margin:0 auto 4px}.fl{animation:dr 3.2s cubic-bezier(.45,.05,.3,1) infinite}.gm{transform-origin:75px 82px;animation:gm 3.2s ease-in-out infinite}@keyframes dr{0%{transform:translateY(-46px) rotate(-8deg);opacity:0}15%{opacity:1}55%{transform:translateY(26px);opacity:1}62%,100%{transform:translateY(30px);opacity:0}}@keyframes gm{0%,58%{transform:scale(.6);opacity:.35}68%{transform:scale(1.25);opacity:1}80%,100%{transform:scale(1);opacity:.9}}@media (prefers-reduced-motion:reduce){.fl,.gm{animation:none}}button#go,button#savePin{background:linear-gradient(180deg,#ffd77a,#f0b23a)}
   h1{margin:0 0 6px;font-size:30px}h1 span{color:var(--gold)}
   p.sub{margin:0 0 20px;color:var(--ice);font-size:15px}
   label.pick{display:block;padding:20px;border-radius:18px;border:1.5px dashed var(--ice);margin-bottom:14px;cursor:pointer}
@@ -30,6 +30,8 @@
 </head>
 <body>
 <main class="card">
+  <img class="logo" src="/img/6370b8c1b9.webp" alt="4Us">
+  <svg class="box" viewBox="0 0 150 120" aria-hidden="true"><defs><linearGradient id="g1" x2="1" y2="1"><stop stop-color="#fff5b5"/><stop offset=".3" stop-color="#ffda6b"/><stop offset=".6" stop-color="#edaa28"/><stop offset="1" stop-color="#9d5208"/></linearGradient><linearGradient id="g2" x2="1" y2="1"><stop stop-color="#9a5cf4"/><stop offset=".5" stop-color="#f08a3c"/><stop offset="1" stop-color="#ffcf6a"/></linearGradient></defs><g class="fl"><rect x="58" y="6" width="34" height="44" rx="4" fill="url(#g2)"/></g><path d="M30 60h90v44a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#1d3566" stroke="#9cd9ff" stroke-width="1.5"/><path d="M30 60h45l-8-10H22zM75 60h45l8-10H83z" fill="#335fa8" stroke="#9cd9ff" stroke-width="1.5"/><path class="gm" d="M75 72 Q77 80 85 82 Q77 84 75 92 Q73 84 65 82 Q73 80 75 72Z" fill="url(#g1)"/></svg>
   <h1>4Us <span>Drop</span></h1>
   <section id="pinBox" hidden>
     <p class="sub">Enter your Drop PIN once. It stays saved on this phone.</p>
