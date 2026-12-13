@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080F1E">
+<title>Present your week on 4Us</title>
+<meta property="og:title" content="Present your week on 4Us">
+<meta property="og:description" content="Your picks. Your community. Featured on 4Us.">
+<meta property="og:image" content="https://made.4us.co/og-card.jpg">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Archivo;src:url(/archivo-latin.woff2) format("woff2");font-weight:100 900}
+:root{--navy:#080F1E;--ice:#9CD9FF;--gold:#FFC65A;--text:#EAF6FF;--muted:#A9BDD3;--line:rgba(156,217,255,.24)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--text);font-family:Archivo,system-ui,-apple-system,sans-serif}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 0%,rgba(59,91,168,.4),transparent 70%),radial-gradient(40% 30% at 10% 20%,rgba(255,198,90,.08),transparent 70%)}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:36px 22px 70px}
+.logo{display:block;width:96px;height:auto;margin-bottom:34px;filter:drop-shadow(0 0 18px rgba(255,198,90,.35))}
+.m4{display:inline-flex;align-items:baseline;white-space:nowrap}.m4 svg{width:.78em;height:.87em;overflow:visible}
+.dia{width:.3em;height:.3em;margin-left:.05em;vertical-align:baseline;overflow:visible}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);margin:0 0 14px}
+h1{margin:0 0 18px;font-size:clamp(42px,9vw,66px);line-height:.98;letter-spacing:-.03em;font-weight:850}
+.lede{font-size:19px;line-height:1.55;color:var(--muted);margin:0 0 30px}
+.lede b{color:var(--text);font-weight:650}
+.card{border-radius:26px;padding:2px;background:linear-gradient(160deg,#9CD9FF,#3B5BA8 50%,#FFC65A);margin:0 0 22px}
+.card>div{border-radius:24px;background:rgba(12,23,48,.96);padding:24px 22px}
+h2{margin:0 0 14px;font-size:24px;letter-spacing:-.01em}
+ol,ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.45;color:var(--muted)}
+li b{color:var(--text);font-weight:650}
+.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-weight:850;font-size:15px}
+.d{flex:none;width:12px;height:12px;margin-top:6px;transform:rotate(45deg);background:var(--gold);border-radius:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:14px 22px}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ice)}
+.cta{text-align:center;margin-top:34px}
+.cta .btn{font-size:19px;padding:18px 34px}
+.cta p{color:var(--muted);font-size:15px;margin:14px 0 0}
+.sign{margin-top:40px;color:var(--muted);font-size:16px;line-height:1.5}
+.sign b{color:var(--text)}
+footer{position:relative;z-index:1;text-align:center;color:#6f87a3;font-size:13px;padding:0 0 30px}
+footer a{color:#8fb3d4}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
+<main>
+  <img class="logo" src="/img/6370b8c1b9.webp" alt="4Us">
+  <p class="eyebrow">Weekly presenter invite</p>
+  <h1 id="hi">Present your week on <span class="m4"><svg viewBox="0 0 66 64" aria-hidden="true" fill="none" stroke="#FFC65A" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M63 9 C46 2 25 34 7 45 C2 48 2 48 9 45 C25 37 55 48 50 32 Q49 30 49 30"/><path stroke-width="5.2" d="M49 15 C44 24 29 39 23 57"/></svg><span>Us</span></span><svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg></h1>
+  <p class="lede" id="intro">I'm Radha, COO of 4Us, the app where LA's culture community finds what's happening. We'd love for you to host a week of picks: <b>your favorite events, in your voice, in front of our community.</b></p>
+
+  <div class="card"><div>
+    <h2>Your week</h2>
+    <ul>
+      <li><span class="d"></span><span><b>Your picks, featured.</b> The events you choose get top billing on Explore for the week, with your name on them.</span></li>
+      <li><span class="d"></span><span><b>Tagged on our socials.</b> Your week leads the Thursday weekend roll call on Instagram, and we tag you.</span></li>
+      <li><span class="d"></span><span><b>Your own presenter page.</b> One link with your picks to share with your people.</span></li>
+    </ul>
+  </div></div>
+
+  <div class="card"><div>
+    <h2>Three easy steps</h2>
+    <ol>
+      <li><span class="n">1</span><span><b>Browse your lane</b> and pick 3 to 7 events you'd actually go to.</span></li>
+      <li><span class="n">2</span><span><b>Drop anything we're missing.</b> Your flyer and your link is all it takes.</span></li>
+      <li><span class="n">3</span><span><b>Share your week.</b> We send you the graphics; you post and tag us.</span></li>
+    </ol>
+    <div class="btns">
+      <a class="btn ghost" id="lane" href="https://explore.4us.co/la" target="_blank" rel="noopener">Browse events</a>
+      <a class="btn ghost" href="https://curate.4us.co/submit/" target="_blank" rel="noopener">Drop an event</a>
+    </div>
+  </div></div>
+
+  <div class="cta">
+    <a class="btn gold" id="yes" href="mailto:info@4us.co?subject=I%27m%20in%20%E2%80%94%204Us%20presenter">I'm in</a>
+    <p>Questions? Just reply to my message or email info@4us.co</p>
+  </div>
+
+  <p class="sign">Thank you for building community with us.<br><b>Radha Ruiz</b> · COO, 4Us</p>
+</main>
+<footer>Made 4Us · Where culture connects · <a href="/privacy/">Privacy</a></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var clean=function(s){return String(s||'').replace(/[<>"&]/g,'').trim().slice(0,40);};
+  var name=clean(q.get('n')), week=clean(q.get('w')), lane=clean(q.get('f')).toLowerCase();
+  var D='<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg>';
+  if(name){document.getElementById('hi').innerHTML='Hi '+name+D+'<br>Present your week on '+document.querySelector('#hi .m4').outerHTML+D;document.title=name+', present your week on 4Us';}
+  var lanes={wellness:['wellness','Browse wellness and fitness'],fitness:['wellness','Browse wellness and fitness'],nightlife:['nightlife','Browse nightlife'],'day-parties':['day-parties','Browse day parties']};
+  var l=lanes[lane]; if(l){var a=document.getElementById('lane');a.href='https://explore.4us.co/la/'+l[0];a.textContent=l[1];}
+  if(week){document.getElementById('intro').innerHTML+=' Your week: <b>'+week+'</b>.';}
+  var yes=document.getElementById('yes'); yes.href='mailto:info@4us.co?subject='+encodeURIComponent("I'm in — 4Us presenter"+(name?' ('+name+')':''))+(week?'&body='+encodeURIComponent('Week of '+week):'');
+  var cv=document.getElementById('net'),cx=cv.getContext('2d'),W,H,N=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);N=[];var n=Math.round(Math.min(80,W*H/14000));for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*1.6+.6,g:Math.random()<.12});}
+  function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<N.length;i++){var p=N[i];if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}}
+    for(var i=0;i<N.length;i++)for(var j=i+1;j<N.length;j++){var a=N[i],b=N[j],d=(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y);if(d<20000){cx.strokeStyle='rgba(156,217,255,'+((1-d/20000)*.4)+')';cx.lineWidth=.7;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
+    for(var i=0;i<N.length;i++){var p=N[i];cx.fillStyle=p.g?'#FFC65A':'rgba(156,217,255,.8)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();}
+    if(!still)requestAnimationFrame(draw);}
+  size();draw();addEventListener('resize',function(){size();if(still)draw();});
+})();
+</script>
+</body>
+</html>
