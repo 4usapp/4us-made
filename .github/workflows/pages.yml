@@ -2,6 +2,9 @@ name: Publish site
 on:
   push:
     branches: [main]
+  schedule:
+    # Every 3 hours: refresh the phone flyers from the live Explore feed (read-only)
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +21,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh flyers from Explore
+        run: |
+          pip install --quiet pillow
+          python3 tools/refresh_events.py
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
