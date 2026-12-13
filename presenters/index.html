@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#080F1E">
 <title>Present your week on 4Us</title>
 <meta property="og:title" content="Present your week on 4Us">
-<meta property="og:description" content="Your picks. Your community. Featured on 4Us.">
+<meta property="og:description" content="Pick your lane, pick your events, start recording.">
 <meta property="og:image" content="https://made.4us.co/og-card.jpg">
 <link rel="icon" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,87 +16,177 @@
 :root{--navy:#080F1E;--ice:#9CD9FF;--gold:#FFC65A;--text:#EAF6FF;--muted:#A9BDD3;--line:rgba(156,217,255,.24)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--navy);color:var(--text);font-family:Archivo,system-ui,-apple-system,sans-serif}
-#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.5;pointer-events:none}
 .glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 0%,rgba(59,91,168,.4),transparent 70%),radial-gradient(40% 30% at 10% 20%,rgba(255,198,90,.08),transparent 70%)}
-main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:36px 22px 70px}
-.logo{display:block;width:96px;height:auto;margin-bottom:34px;filter:drop-shadow(0 0 18px rgba(255,198,90,.35))}
+main{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:30px 20px 140px}
+.logo{display:block;width:84px;height:auto;margin-bottom:26px;filter:drop-shadow(0 0 18px rgba(255,198,90,.35))}
 .m4{display:inline-flex;align-items:baseline;white-space:nowrap}.m4 svg{width:.78em;height:.87em;overflow:visible}
 .dia{width:.3em;height:.3em;margin-left:.05em;vertical-align:baseline;overflow:visible}
-.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);margin:0 0 14px}
-h1{margin:0 0 18px;font-size:clamp(42px,9vw,66px);line-height:.98;letter-spacing:-.03em;font-weight:850}
-.lede{font-size:19px;line-height:1.55;color:var(--muted);margin:0 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);margin:0 0 12px}
+h1{margin:0 0 14px;font-size:clamp(38px,7vw,62px);line-height:.98;letter-spacing:-.03em;font-weight:850}
+.lede{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 22px;max-width:680px}
 .lede b{color:var(--text);font-weight:650}
-.card{border-radius:26px;padding:2px;background:linear-gradient(160deg,#9CD9FF,#3B5BA8 50%,#FFC65A);margin:0 0 22px}
-.card>div{border-radius:24px;background:rgba(12,23,48,.96);padding:24px 22px}
-h2{margin:0 0 14px;font-size:24px;letter-spacing:-.01em}
-ol,ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
-li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.45;color:var(--muted)}
-li b{color:var(--text);font-weight:650}
-.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-weight:850;font-size:15px}
-.d{flex:none;width:12px;height:12px;margin-top:6px;transform:rotate(45deg);background:var(--gold);border-radius:2px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:14px 22px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(12,23,48,.75);font-size:15px;color:var(--muted)}
+.steps b{color:var(--text)}
+.n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-weight:850;font-size:13px}
+.panel{position:sticky;top:0;z-index:5;margin:0 -20px 18px;padding:14px 20px;background:rgba(8,15,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin:0 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:15px;font-weight:650;padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(18,32,60,.8);color:var(--text);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chip small{opacity:.7;margin-left:4px;font-weight:600}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+.count{margin-left:auto;font-size:15px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ev{position:relative;border-radius:22px;overflow:hidden;background:rgba(14,26,50,.92);border:1px solid var(--line);display:flex;flex-direction:column}
+.ev.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,198,90,.35)}
+.ev .img{aspect-ratio:4/5;background:#0f1b33;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ev img{width:100%;height:100%;object-fit:cover}
+.ev .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ev h3{margin:0;font-size:17px;line-height:1.2;font-weight:800}
+.ev p{margin:0;font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ice);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.pick{flex:1;font:inherit;font-weight:800;font-size:14px;padding:10px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+.ev.on .pick{background:var(--gold);color:var(--navy)}
+.more{font-size:14px;font-weight:700;padding:10px 12px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px;font-size:17px}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(8,15,30,.95);border-top:1px solid var(--gold);display:none}
+.tray.show{display:block}
+.tray .in{max-width:1060px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tray strong{font-size:17px}
+.tray .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:12px 18px;cursor:pointer;border:0}
 .btn.gold{background:var(--gold);color:var(--navy)}
-.btn.ghost{color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--ice)}
-.cta{text-align:center;margin-top:34px}
-.cta .btn{font-size:19px;padding:18px 34px}
-.cta p{color:var(--muted);font-size:15px;margin:14px 0 0}
-.sign{margin-top:40px;color:var(--muted);font-size:16px;line-height:1.5}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.rec{margin:34px 0 0;border-radius:24px;padding:2px;background:linear-gradient(160deg,#9CD9FF,#3B5BA8 50%,#FFC65A)}
+.rec>div{border-radius:22px;background:rgba(12,23,48,.96);padding:22px}
+.rec h2{margin:0 0 10px;font-size:24px}
+.rec ol{margin:0;padding-left:20px;color:var(--muted);line-height:1.6;font-size:16px}
+.rec b{color:var(--text)}
+.sign{margin-top:30px;color:var(--muted);font-size:16px;line-height:1.5}
 .sign b{color:var(--text)}
-footer{position:relative;z-index:1;text-align:center;color:#6f87a3;font-size:13px;padding:0 0 30px}
+footer{position:relative;z-index:1;text-align:center;color:#6f87a3;font-size:13px;padding:0 0 110px}
 footer a{color:#8fb3d4}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;z-index:11;padding:10px 18px;border-radius:999px;background:#13223f;border:1px solid var(--gold);font-weight:700;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
 <main>
   <img class="logo" src="/img/6370b8c1b9.webp" alt="4Us">
-  <p class="eyebrow">Weekly presenter invite</p>
+  <p class="eyebrow">Weekly presenter</p>
   <h1 id="hi">Present your week on <span class="m4"><svg viewBox="0 0 66 64" aria-hidden="true" fill="none" stroke="#FFC65A" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M63 9 C46 2 25 34 7 45 C2 48 2 48 9 45 C25 37 55 48 50 32 Q49 30 49 30"/><path stroke-width="5.2" d="M49 15 C44 24 29 39 23 57"/></svg><span>Us</span></span><svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg></h1>
-  <p class="lede" id="intro">I'm Radha, COO of 4Us, the app where LA's culture community finds what's happening. We'd love for you to host a week of picks: <b>your favorite events, in your voice, in front of our community.</b></p>
+  <p class="lede" id="intro">I'm Radha, COO of 4Us, the app where LA's culture community finds what's happening. Host a week of picks: <b>your favorite events, in your voice, in front of our community.</b> We feature your picks on Explore and tag you in our weekend roll call.</p>
+  <ul class="steps">
+    <li><span class="n">1</span><b>Pick your lane</b></li>
+    <li><span class="n">2</span><b>Pick 3 to 7 events</b></li>
+    <li><span class="n">3</span><b>Start recording</b></li>
+  </ul>
 
-  <div class="card"><div>
-    <h2>Your week</h2>
-    <ul>
-      <li><span class="d"></span><span><b>Your picks, featured.</b> The events you choose get top billing on Explore for the week, with your name on them.</span></li>
-      <li><span class="d"></span><span><b>Tagged on our socials.</b> Your week leads the Thursday weekend roll call on Instagram, and we tag you.</span></li>
-      <li><span class="d"></span><span><b>Your own presenter page.</b> One link with your picks to share with your people.</span></li>
-    </ul>
-  </div></div>
-
-  <div class="card"><div>
-    <h2>Three easy steps</h2>
-    <ol>
-      <li><span class="n">1</span><span><b>Browse your lane</b> and pick 3 to 7 events you'd actually go to.</span></li>
-      <li><span class="n">2</span><span><b>Drop anything we're missing.</b> Your flyer and your link is all it takes.</span></li>
-      <li><span class="n">3</span><span><b>Share your week.</b> We send you the graphics; you post and tag us.</span></li>
-    </ol>
-    <div class="btns">
-      <a class="btn ghost" id="lane" href="https://explore.4us.co/la" target="_blank" rel="noopener">Browse events</a>
-      <a class="btn ghost" href="https://curate.4us.co/submit/" target="_blank" rel="noopener">Drop an event</a>
+  <div class="panel">
+    <p class="label">Your lane (pick one or more)</p>
+    <div class="chips" id="niches" role="group" aria-label="Niches"></div>
+    <div class="row">
+      <div><p class="label">When</p><div class="chips" id="when" role="group" aria-label="Dates"></div></div>
+      <span class="count" id="count"></span>
     </div>
-  </div></div>
-
-  <div class="cta">
-    <a class="btn gold" id="yes" href="mailto:info@4us.co?subject=I%27m%20in%20%E2%80%94%204Us%20presenter">I'm in</a>
-    <p>Questions? Just reply to my message or email info@4us.co</p>
   </div>
 
-  <p class="sign">Thank you for building community with us.<br><b>Radha Ruiz</b> · COO, 4Us</p>
+  <div class="grid" id="grid"></div>
+
+  <div class="rec"><div>
+    <h2>Start recording<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg></h2>
+    <ol>
+      <li><b>30 to 60 seconds,</b> vertical, in your voice.</li>
+      <li><b>Say who you are</b> and your lane.</li>
+      <li><b>Run through your picks:</b> name, day, and why you'd go.</li>
+      <li><b>End with:</b> "Find it all on 4Us." Tag <b>@4us.app</b>.</li>
+    </ol>
+    <p style="color:var(--muted);margin:14px 0 0">Something missing? <a href="https://curate.4us.co/submit/" target="_blank" rel="noopener" style="color:var(--gold)">Drop it in the Box</a>. Your flyer and your link is all it takes.</p>
+  </div></div>
+
+  <p class="sign">Thank you for building community with us.<br><b>Radha Ruiz</b> · COO, 4Us · info@4us.co</p>
 </main>
 <footer>Made 4Us · Where culture connects · <a href="/privacy/">Privacy</a></footer>
+
+<div class="tray" id="tray"><div class="in">
+  <strong id="trayN">My lineup</strong><span class="sp"></span>
+  <button class="btn ghost" id="copy" type="button">Copy my list</button>
+  <a class="btn gold" id="send" href="#">Send my picks</a>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<!-- presenter-data:start --><script type="application/json" id="pdata">[]</script><!-- presenter-data:end -->
 <script>
 (function(){
+  var D='<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg>';
   var q=new URLSearchParams(location.search);
   var clean=function(s){return String(s||'').replace(/[<>"&]/g,'').trim().slice(0,40);};
-  var name=clean(q.get('n')), week=clean(q.get('w')), lane=clean(q.get('f')).toLowerCase();
-  var D='<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg>';
+  var name=clean(q.get('n')), week=clean(q.get('w'));
   if(name){document.getElementById('hi').innerHTML='Hi '+name+D+'<br>Present your week on '+document.querySelector('#hi .m4').outerHTML+D;document.title=name+', present your week on 4Us';}
-  var lanes={wellness:['wellness','Browse wellness and fitness'],fitness:['wellness','Browse wellness and fitness'],nightlife:['nightlife','Browse nightlife'],'day-parties':['day-parties','Browse day parties']};
-  var l=lanes[lane]; if(l){var a=document.getElementById('lane');a.href='https://explore.4us.co/la/'+l[0];a.textContent=l[1];}
   if(week){document.getElementById('intro').innerHTML+=' Your week: <b>'+week+'</b>.';}
-  var yes=document.getElementById('yes'); yes.href='mailto:info@4us.co?subject='+encodeURIComponent("I'm in — 4Us presenter"+(name?' ('+name+')':''))+(week?'&body='+encodeURIComponent('Week of '+week):'');
+
+  var NICHES=[
+    ['wellness','Wellness & fitness',/yoga|wellness|fitness|pilates|runday|run club|\brun\b|boulder|climb|meditat|workout|hike|sound (bath|healing)|healing|breathwork|walk club|cycling|bootcamp|self[- ]care/i],
+    ['nightlife','Nightlife',/nightlife|nightclub|party|\bclub\b|\bdj\b|after ?hours|kickback|night out|lounge|soir[eé]e|ball\b|\b18\+|\b21\+/i],
+    ['day','Day parties',/day ?part(y|ies)|pool party|dayclub|daytime/i],
+    ['food','Brunch & food',/brunch|food|taco|dinner|tasting|wine|cocktail|chef|bbq|cookout|supper|vegan/i],
+    ['music','Live music',/concert|live music|jazz|live band|orchestra|symphony|r&b|neo[- ]soul|open mic|karaoke|singer|listening party/i],
+    ['dance','Dance',/salsa|bachata|reggaeton|line danc|dance|afrobeats|amapiano|soca|dancehall|ballroom|vogue|kizomba/i],
+    ['arts','Arts & culture',/\bart\b|arts|gallery|museum|exhibit|book|author|film|screening|poetry|spoken word|theat|culture|history|conversation/i],
+    ['comedy','Comedy',/comedy|comedian|stand[- ]?up/i],
+    ['network','Networking & business',/network|business|founder|entrepreneur|career|professional|panel|summit|mixer|housing|finance|wealth|tech\b|investor/i],
+    ['community','Community & family',/community|family|kids|fundraiser|volunteer|toy drive|giveaway|church|faith|gospel|worship|youth|library/i],
+    ['popups','Pop-ups & markets',/pop[- ]?up|market|vendor|bazaar|shop small|fashion|streetwear|thrift/i],
+    ['social','Games & social',/game night|trivia|speed dating|singles|meetup|mingle|social club|board game/i]
+  ];
+  var raw=[];try{raw=JSON.parse(document.getElementById('pdata').textContent||'[]');}catch(e){}
+  var now=Date.now();
+  var EV=raw.map(function(e){var txt=[e.t,e.d,e.v].join(' ');return {id:e.id,t:e.t,s:new Date(e.s),v:e.v,u:e.u,a:e.a,tags:NICHES.filter(function(n){return n[2].test(txt);}).map(function(n){return n[0];})};})
+    .filter(function(e){return +e.s>now-3*3600e3;}).sort(function(a,b){return a.s-b.s;});
+  EV.forEach(function(e){if(!e.tags.length)e.tags=['arts'];});
+
+  var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  var dayLA=function(d){return new Date(d.toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));};
+  var WHEN=[['weekend','This weekend'],['7','Next 7 days'],['14','Next 14 days'],['all','Everything']];
+  function inWhen(e,w){var d=dayLA(e.s),t=dayLA(new Date());var days=(d-t)/864e5;
+    if(w==='7')return days<7; if(w==='14')return days<14; if(w==='all')return true;
+    var dow=t.getDay();var fri=new Date(t);fri.setHours(0,0,0,0);fri.setDate(fri.getDate()+((5-dow+7)%7)-(dow===6?7:0)-(dow===0?7:0));
+    var mon=new Date(fri);mon.setDate(fri.getDate()+3);return d>=fri&&d<mon || (dow===0&&d.toDateString()===t.toDateString()) || (dow===6&&d<mon);}
+  var pre=(q.get('f')||'').toLowerCase().split(',').map(function(x){return x==='fitness'?'wellness':x;});
+  var picked=new Set(NICHES.map(function(n){return n[0];}).filter(function(k){return pre.indexOf(k)>=0;}));
+  var when='7', mine=[];
+  try{mine=JSON.parse(localStorage.getItem('4us-presenter-picks')||'[]');}catch(e){}
+  var save=function(){try{localStorage.setItem('4us-presenter-picks',JSON.stringify(mine));}catch(e){}};
+
+  function chips(){var nc=document.getElementById('niches');nc.innerHTML=NICHES.map(function(n){var c=EV.filter(function(e){return e.tags.indexOf(n[0])>=0&&inWhen(e,when);}).length;
+      return '<button class="chip" type="button" data-n="'+n[0]+'" aria-pressed="'+picked.has(n[0])+'">'+n[1]+'<small>'+c+'</small></button>';}).join('');
+    document.getElementById('when').innerHTML=WHEN.map(function(w){return '<button class="chip" type="button" data-w="'+w[0]+'" aria-pressed="'+(when===w[0])+'">'+w[1]+'</button>';}).join('');}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(){chips();
+    var list=EV.filter(function(e){return inWhen(e,when)&&(!picked.size||e.tags.some(function(t){return picked.has(t);}));});
+    document.getElementById('count').textContent=list.length+' event'+(list.length===1?'':'s');
+    var lbl={};NICHES.forEach(function(n){lbl[n[0]]=n[1];});
+    document.getElementById('grid').innerHTML=list.length?list.map(function(e){var on=mine.indexOf(e.id)>=0;
+      return '<article class="ev'+(on?' on':'')+'"><div class="img">'+(e.a?'<img loading="lazy" src="'+esc(e.a)+'" alt="'+esc(e.t)+' flyer">':'')+'</div><div class="b"><h3>'+esc(e.t)+'</h3><p>'+fmt.format(e.s)+'</p><p>'+esc(e.v||'Los Angeles')+'</p><div class="tags">'+e.tags.slice(0,3).map(function(t){return '<span class="tag">'+lbl[t]+'</span>';}).join('')+'</div><div class="acts"><button class="pick" type="button" data-id="'+esc(e.id)+'">'+(on?'In my lineup ✓':'Add to my lineup')+'</button><a class="more" href="https://explore.4us.co/events/'+encodeURIComponent(e.id)+'" target="_blank" rel="noopener">Details</a></div></div></article>';}).join('')
+      :'<div class="empty">'+(EV.length?'Nothing in this lane for these dates yet. Try another lane or more days, or drop an event we\'re missing.':'Events load here every few hours. Check back shortly.')+'</div>';
+    tray();}
+  function picks(){return mine.map(function(id){return EV.find(function(e){return e.id===id;});}).filter(Boolean);}
+  function listText(){return picks().map(function(e,i){return (i+1)+'. '+e.t+' — '+fmt.format(e.s)+(e.v?' @ '+e.v:'')+' — https://explore.4us.co/events/'+e.id;}).join('\n');}
+  function tray(){var p=picks();document.getElementById('tray').classList.toggle('show',p.length>0);document.getElementById('trayN').textContent='My lineup ('+p.length+')';
+    document.getElementById('send').href='mailto:info@4us.co?subject='+encodeURIComponent('My 4Us picks'+(name?' — '+name:'')+(week?' ('+week+')':''))+'&body='+encodeURIComponent((name?'From '+name+'\n':'')+'Lane: '+(Array.from(picked).map(function(k){return NICHES.find(function(n){return n[0]===k;})[1];}).join(', ')||'All')+'\n\n'+listText());}
+  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},1600);}
+  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-n]');if(b){var k=b.dataset.n;picked.has(k)?picked.delete(k):picked.add(k);render();return;}
+    var w=ev.target.closest('[data-w]');if(w){when=w.dataset.w;render();return;}
+    var p=ev.target.closest('.pick');if(p){var id=p.dataset.id,i=mine.indexOf(id);i>=0?mine.splice(i,1):mine.push(id);save();render();toast(i>=0?'Removed':'Added to your lineup');}});
+  document.getElementById('copy').onclick=function(){var t=listText();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Copied — use it as your script');});};
+  render();
+
   var cv=document.getElementById('net'),cx=cv.getContext('2d'),W,H,N=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);N=[];var n=Math.round(Math.min(80,W*H/14000));for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*1.6+.6,g:Math.random()<.12});}
   function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<N.length;i++){var p=N[i];if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}}

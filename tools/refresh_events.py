@@ -75,6 +75,34 @@ def slide(ev, img, featured):
           </article>'''
 
 
+PRESENTER_PAGE = os.path.join(ROOT, "presenters", "index.html")
+P_START, P_END = "<!-- presenter-data:start -->", "<!-- presenter-data:end -->"
+
+
+def write_presenters(events):
+    """Give the presenter page every upcoming event (next 21 days), so presenters can filter by niche."""
+    if not os.path.exists(PRESENTER_PAGE):
+        return
+    page = open(PRESENTER_PAGE, encoding="utf-8").read()
+    if P_START not in page or P_END not in page:
+        return
+    horizon = datetime.now(timezone.utc).timestamp() + 21 * 86400
+    rows = []
+    for ev in events:
+        if ev["_start"].timestamp() > horizon:
+            continue
+        art = (ev.get("guestArtwork") or {}).get("url") or (ev.get("artwork") or {}).get("url") or ""
+        rows.append({"id": ev["id"], "t": ev.get("title", "").strip(), "s": ev["startAt"],
+                     "v": (ev.get("venue") or "").strip(), "c": (ev.get("city") or "").strip(),
+                     "u": ev.get("ticketUrl") or "", "a": (BASE + art) if art.startswith("/") else art,
+                     "d": (ev.get("description") or "")[:400]})
+    data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
+    block = P_START + '<script type="application/json" id="pdata">' + data + "</script>" + P_END
+    page = re.sub(re.escape(P_START) + r".*?" + re.escape(P_END), lambda m: block, page, flags=re.S)
+    open(PRESENTER_PAGE, "w", encoding="utf-8").write(page)
+    print(f"presenter page: {len(rows)} events")
+
+
 def main():
     page = open(PAGE, encoding="utf-8").read()
     if START not in page or END not in page:
@@ -94,6 +122,10 @@ def main():
         if ev["_start"] >= now and ev.get("title"):
             events.append(ev)
     events.sort(key=lambda e: e["_start"])
+    try:
+        write_presenters(events)
+    except Exception as e:
+        print("presenter page not updated:", e)
     os.makedirs(IMG_DIR, exist_ok=True)
     slides, used = [], set()
     for ev in events:
