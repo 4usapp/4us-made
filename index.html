@@ -849,7 +849,7 @@ const pDrop = panel('try-drop', `
       <div class="try-field" role="button" tabindex="0">Ticket or RSVP link</div>
       <button class="try-gold try-send" type="button" disabled>Drop it in the Box</button>
     </div>
-    <div class="try-done"><h3 style="margin:0">Dropped${DIA}</h3><p>We'll take a quick look and put it on Explore for the community to find${DIA}</p><button class="try-gold try-see" type="button">See it on Explore</button></div>
+    <div class="try-done"><h3 style="margin:0">Dropped${DIA}</h3><p>We'll take a quick look and put it on Explore for the community to find${DIA}</p><a class="try-gold try-real" href="https://cur8.4us.co/submit/#drop-box">Drop your real event →</a><p class="try-go" style="font-size:2.8cqw">Taking you to the Drop Box…</p></div>
   </div></div>`);
 const toastEl = document.createElement('div'); toastEl.className = 'try-toast'; screen.append(toastEl);
 const ring = document.createElement('div'); ring.className = 'try-ring'; ring.setAttribute('aria-hidden', 'true'); screen.append(ring);
@@ -918,9 +918,8 @@ send.onclick = () => {
   const gift = pDrop.querySelector('.try-gift'), fl = pDrop.querySelector('.try-drop-flyer');
   gift.classList.add('is-dropping'); pDrop.querySelector('.try-form').style.opacity = '.3';
   setTimeout(() => fl.classList.add('is-in'), 850);
-  setTimeout(() => { pDrop.querySelector('.try-form').style.display = 'none'; pDrop.querySelector('.try-done').classList.add('is-on'); state.dropped = true; addYourSlide(); advance(); }, 1150);
+  setTimeout(() => { pDrop.querySelector('.try-form').style.display = 'none'; pDrop.querySelector('.try-done').classList.add('is-on'); state.dropped = true; addYourSlide(); advance(); setTimeout(() => { location.href = 'https://cur8.4us.co/submit/#drop-box'; }, 2600); }, 1150);
 };
-pDrop.querySelector('.try-see').onclick = () => { show('explore'); const y = deck.querySelector('.try-slide-yours'); if (y) deck.scrollTo({ left: 0, behavior: 'smooth' }); toast('Your event is on Explore' + DIA); };
 function addYourSlide() {
   if (deck.querySelector('.try-slide-yours')) return;
   const s = document.createElement('article'); s.className = 'phone-slide try-slide-yours';
@@ -966,14 +965,13 @@ const PATHS = {
     { tip: 'Add your flyer', el: () => addBtn, done: () => state.flyer },
     { tip: 'Add your ticket or RSVP link', el: () => field, done: () => state.link },
     { tip: 'Drop it in the Box', el: () => send, done: () => state.dropped },
-    { tip: 'See your event on Explore', el: () => state.view === 'drop' ? pDrop.querySelector('.try-see') : null, done: () => state.dropped && state.view === 'explore' },
   ],
 };
 const bar = document.createElement('div'); bar.className = 'try-bar';
 bar.innerHTML = `<span class="try-label">Try it right here</span><div class="try-paths" role="group" aria-label="Choose a path"><button type="button" data-path="go" aria-pressed="true">I'm going out</button><button type="button" data-path="host" aria-pressed="false">I'm hosting</button></div><p class="try-tip" aria-live="polite"></p><div class="try-progress" aria-hidden="true"></div>`;
 phone.after(bar);
 const tip = bar.querySelector('.try-tip'), prog = bar.querySelector('.try-progress');
-bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { state.path = b.dataset.path; state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show('explore'); });
+bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { state.path = b.dataset.path; state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(state.path === 'host' ? 'drop' : 'explore'); });
 function advance() {
   const steps = PATHS[state.path];
   while (state.step < steps.length && steps[state.step].done()) state.step++;
