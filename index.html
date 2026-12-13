@@ -390,6 +390,22 @@ body:has(.made-drawer[open]) { overflow: hidden; }
 .try-progress i.is-done{background:#ffc65a}
 .try-label{display:block;margin-bottom:10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9cd9ff}
 @media (prefers-reduced-motion: reduce){.try-ring.is-on{animation:none}.try-panel.is-open{animation:none}.try-drop-flyer{transition:none}}
+/* ---- Living network: whole page + bottom web ---- */
+.made-bg-net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}
+main,footer,.site-header{position:relative;z-index:1}
+.made-web{position:relative;height:clamp(440px,52vw,560px);margin:10px auto 0;max-width:1100px;overflow:hidden}
+.made-web-lines{position:absolute;inset:0;width:100%;height:100%}
+.made-web-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
+.made-web-diamond{width:clamp(70px,9vw,104px);height:auto;filter:drop-shadow(0 0 22px #ffd47766) drop-shadow(0 0 60px #ffd47733);animation:mw-breathe 5.5s ease-in-out infinite}
+.made-web-shine{animation:mw-shine 6s ease-in-out infinite}
+.made-web-caption{margin:0;font:600 clamp(15px,1.6vw,19px)/1 Georgia,"Times New Roman",serif;color:#ffd477;letter-spacing:.02em;white-space:nowrap}
+.made-web-labels{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:1}
+.made-web-labels li{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:7px 13px;border-radius:100px;border:1px solid #89bde259;background:#0c1730d9;color:#d7eeff;font:600 13px/1 system-ui,sans-serif;white-space:nowrap;will-change:transform;transition:border-color .3s,color .3s}
+.made-web-labels li.is-lit{border-color:#ffd477;color:#ffd477}
+@keyframes mw-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes mw-shine{0%,55%{transform:translateX(0) rotate(20deg)}85%,100%{transform:translateX(200px) rotate(20deg)}}
+@media (max-width:720px){.made-web{height:470px}.made-web-labels li{font-size:11.5px;padding:6px 10px}}
+@media (prefers-reduced-motion: reduce){.made-web-diamond,.made-web-shine{animation:none}}
 </style><link rel="stylesheet" href="/made-motion.css">
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="atmosphere" aria-hidden="true"></div>
@@ -622,177 +638,26 @@ body:has(.made-drawer[open]) { overflow: hidden; }
     </section>
   </div>
 </section>
-<div class="made-tree-scene is-lifting" aria-hidden="true"><svg class="cur8-culture-graph cur8-culture-graph--desktop" viewBox="0 0 900 275" aria-hidden="true" focusable="false">
-    <g class="cur8-tree-canopy">
-      <g class="cur8-tree-branches"><path d="M162,0 Q288,14 450,66 M738,0 Q612,14 450,66"/><path pathLength="1" data-tree-edge="0 1" d="M450,66 C450,98 143,98 143,130"/><path pathLength="1" data-tree-edge="1 2" d="M143,130 C143,161 103,161 103,192"/><path pathLength="1" data-tree-edge="2 3" d="M103,192 C103,216.5 201,216.5 201,241"/><path pathLength="1" data-tree-edge="0 4" d="M450,66 C450,98 744,98 744,130"/><path pathLength="1" data-tree-edge="4 5" d="M744,130 C744,160.5 813,160.5 813,191"/><path pathLength="1" data-tree-edge="0 6" d="M450,66 C450,102.5 550,102.5 550,139"/><path pathLength="1" data-tree-edge="6 7" d="M550,139 C550,173 568,173 568,207"/><path pathLength="1" data-tree-edge="0 8" d="M450,66 C450,102.5 331,102.5 331,139"/><path pathLength="1" data-tree-edge="8 9" d="M331,139 C331,173 333,173 333,207"/><path pathLength="1" data-tree-edge="4 10" d="M744,130 C744,166.5 710,166.5 710,203"/><path pathLength="1" data-tree-edge="5 11" d="M813,191 C813,218.5 820,218.5 820,246"/><path pathLength="1" data-tree-edge="6 12" d="M550,139 C550,190.5 628,190.5 628,242"/></g>
-      <g class="cur8-tree-ripple"><path pathLength="1" data-tree-edge="0 1" d="M450,66 C450,98 143,98 143,130"/><path pathLength="1" data-tree-edge="1 2" d="M143,130 C143,161 103,161 103,192"/><path pathLength="1" data-tree-edge="2 3" d="M103,192 C103,216.5 201,216.5 201,241"/><path pathLength="1" data-tree-edge="0 4" d="M450,66 C450,98 744,98 744,130"/><path pathLength="1" data-tree-edge="4 5" d="M744,130 C744,160.5 813,160.5 813,191"/><path pathLength="1" data-tree-edge="0 6" d="M450,66 C450,102.5 550,102.5 550,139"/><path pathLength="1" data-tree-edge="6 7" d="M550,139 C550,173 568,173 568,207"/><path pathLength="1" data-tree-edge="0 8" d="M450,66 C450,102.5 331,102.5 331,139"/><path pathLength="1" data-tree-edge="8 9" d="M331,139 C331,173 333,173 333,207"/><path pathLength="1" data-tree-edge="4 10" d="M744,130 C744,166.5 710,166.5 710,203"/><path pathLength="1" data-tree-edge="5 11" d="M813,191 C813,218.5 820,218.5 820,246"/><path pathLength="1" data-tree-edge="6 12" d="M550,139 C550,190.5 628,190.5 628,242"/></g>
-      <g class="cur8-tree-ticket cur8-tree-root" data-tree-position="450 66" transform="translate(450 66)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="3.6"/>
-        <text y="-10">Community ≥ Culture</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="143 130" transform="translate(143 130)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Wellness</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="103 192" transform="translate(103 192)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Fitness</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="201 241" transform="translate(201 241)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Run clubs</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="744 130" transform="translate(744 130)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Arts</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="813 191" transform="translate(813 191)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Fashion</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="550 139" transform="translate(550 139)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Music</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="568 207" transform="translate(568 207)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Nightlife</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="331 139" transform="translate(331 139)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Food</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="333 207" transform="translate(333 207)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Pop-ups</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="710 203" transform="translate(710 203)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Galleries</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="820 246" transform="translate(820 246)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Streetwear</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="628 242" transform="translate(628 242)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Dance</text>
-      </g>
-    </g>
-    </g>
-  </svg><svg class="cur8-culture-graph cur8-culture-graph--mobile" viewBox="0 0 360 265" aria-hidden="true" focusable="false">
-    <g class="cur8-tree-canopy">
-      <g class="cur8-tree-branches"><path d="M64.8,0 Q115.2,14 180,51 M295.2,0 Q244.8,14 180,51"/><path pathLength="1" data-tree-edge="0 1" d="M180,51 C180,79.5 48,79.5 48,108"/><path pathLength="1" data-tree-edge="1 2" d="M48,108 C48,130.5 46,130.5 46,153"/><path pathLength="1" data-tree-edge="2 3" d="M46,153 C46,175.5 61,175.5 61,198"/><path pathLength="1" data-tree-edge="0 4" d="M180,51 C180,79.5 305,79.5 305,108"/><path pathLength="1" data-tree-edge="4 5" d="M305,108 C305,130.5 307,130.5 307,153"/><path pathLength="1" data-tree-edge="0 6" d="M180,51 C180,81 225,81 225,111"/><path pathLength="1" data-tree-edge="6 7" d="M225,111 C225,135.5 249,135.5 249,160"/><path pathLength="1" data-tree-edge="0 8" d="M180,51 C180,82 132,82 132,113"/><path pathLength="1" data-tree-edge="8 9" d="M132,113 C132,137.5 110,137.5 110,162"/><path pathLength="1" data-tree-edge="4 10" d="M305,108 C305,153 297,153 297,198"/><path pathLength="1" data-tree-edge="5 11" d="M307,153 C307,197.5 304,197.5 304,242"/><path pathLength="1" data-tree-edge="6 12" d="M225,111 C225,165 257,165 257,219"/></g>
-      <g class="cur8-tree-ripple"><path pathLength="1" data-tree-edge="0 1" d="M180,51 C180,79.5 48,79.5 48,108"/><path pathLength="1" data-tree-edge="1 2" d="M48,108 C48,130.5 46,130.5 46,153"/><path pathLength="1" data-tree-edge="2 3" d="M46,153 C46,175.5 61,175.5 61,198"/><path pathLength="1" data-tree-edge="0 4" d="M180,51 C180,79.5 305,79.5 305,108"/><path pathLength="1" data-tree-edge="4 5" d="M305,108 C305,130.5 307,130.5 307,153"/><path pathLength="1" data-tree-edge="0 6" d="M180,51 C180,81 225,81 225,111"/><path pathLength="1" data-tree-edge="6 7" d="M225,111 C225,135.5 249,135.5 249,160"/><path pathLength="1" data-tree-edge="0 8" d="M180,51 C180,82 132,82 132,113"/><path pathLength="1" data-tree-edge="8 9" d="M132,113 C132,137.5 110,137.5 110,162"/><path pathLength="1" data-tree-edge="4 10" d="M305,108 C305,153 297,153 297,198"/><path pathLength="1" data-tree-edge="5 11" d="M307,153 C307,197.5 304,197.5 304,242"/><path pathLength="1" data-tree-edge="6 12" d="M225,111 C225,165 257,165 257,219"/></g>
-      <g class="cur8-tree-ticket cur8-tree-root" data-tree-position="180 51" transform="translate(180 51)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="3.6"/>
-        <text y="-10">Community ≥ Culture</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="48 108" transform="translate(48 108)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Wellness</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="46 153" transform="translate(46 153)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Fitness</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="61 198" transform="translate(61 198)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Run clubs</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="305 108" transform="translate(305 108)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Arts</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="307 153" transform="translate(307 153)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Fashion</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="225 111" transform="translate(225 111)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Music</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="249 160" transform="translate(249 160)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Nightlife</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="132 113" transform="translate(132 113)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Food</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="110 162" transform="translate(110 162)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Pop-ups</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="297 198" transform="translate(297 198)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Galleries</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="304 242" transform="translate(304 242)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Streetwear</text>
-      </g>
-    </g><g class="cur8-tree-ticket" data-tree-position="257 219" transform="translate(257 219)">
-      <g class="cur8-tree-ticket-face">
-        <circle r="2.25"/>
-        <text y="-10">Dance</text>
-      </g>
-    </g>
-    </g>
-  </svg><div class="cur8-gem-rise" aria-hidden="true">
-    <canvas class="cur8-gem-mesh" width="400" height="400"></canvas>
-    <div class="cur8-gem">
-      <svg class="cur8-gem-face cur8-gem-front" viewBox="54 32 18 18" focusable="false">
-        <defs>
-          <path id="cur8-logo-diamond" d="M63 33 Q64.76 39.24 71 41 Q64.76 42.76 63 49 Q61.24 42.76 55 41 Q61.24 39.24 63 33Z"/>
-          <linearGradient id="cur8-diamond-gold" x2="1" y2="1">
-            <stop stop-color="#fff5b5"/>
-            <stop offset=".25" stop-color="#ffda6b"/>
-            <stop offset=".53" stop-color="#edaa28"/>
-            <stop offset=".69" stop-color="#ffde73"/>
-            <stop offset="1" stop-color="#9d5208"/>
-          </linearGradient>
-          <linearGradient id="cur8-diamond-edge" x2="1" y2="1">
-            <stop stop-color="#fff7cf"/>
-            <stop offset=".52" stop-color="#c58418"/>
-            <stop offset="1" stop-color="#ffe187"/>
-          </linearGradient>
-        </defs>
-        <use href="#cur8-logo-diamond" fill="url(#cur8-diamond-gold)" stroke="url(#cur8-diamond-edge)" stroke-width=".42"/>
-      </svg>
-      <svg class="cur8-gem-face cur8-gem-edge" viewBox="54 32 18 18" focusable="false">
-        <use href="#cur8-logo-diamond" fill="#b87813" stroke="#e0a135" stroke-width=".48"/>
-      </svg>
-      <svg class="cur8-gem-face cur8-gem-back" viewBox="54 32 18 18" focusable="false">
-        <use href="#cur8-logo-diamond" fill="url(#cur8-diamond-gold)" stroke="url(#cur8-diamond-edge)" stroke-width=".42"/>
-      </svg>
-    </div>
-  </div></div>
+<section class="made-web" aria-label="Community over culture: everything 4Us connects">
+  <canvas class="made-web-lines" aria-hidden="true"></canvas>
+  <div class="made-web-core">
+    <svg class="made-web-diamond" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="mw-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#ffd477"/><stop offset="1" stop-color="#d9932a"/></linearGradient>
+        <linearGradient id="mw-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="mw-clip"><path d="M50 4 L96 50 L50 96 L4 50 Z"/></clipPath>
+      </defs>
+      <path d="M50 4 L96 50 L50 96 L4 50 Z" fill="url(#mw-gold)"/>
+      <path d="M50 4 L50 96 M4 50 L96 50 M27 27 L73 73 M73 27 L27 73" stroke="#a8691a" stroke-opacity=".28" stroke-width="1"/>
+      <path d="M50 18 L82 50 L50 82 L18 50 Z" fill="none" stroke="#fff6dc" stroke-opacity=".55" stroke-width="1.2"/>
+      <g clip-path="url(#mw-clip)"><rect class="made-web-shine" x="-60" y="-10" width="40" height="120" fill="url(#mw-shine)" transform="rotate(20 50 50)"/></g>
+    </svg>
+    <p class="made-web-caption">Community ≥ Culture</p>
+  </div>
+  <ul class="made-web-labels">
+    <li>Wellness</li><li>Food</li><li>Pop-ups</li><li>Run clubs</li><li>Dance</li><li>Music</li><li>Nightlife</li><li>Arts</li><li>Fashion</li><li>Fitness</li><li>Galleries</li><li>Streetwear</li>
+  </ul>
+</section>
 <section class="culture wrap" aria-labelledby="culture-title"><div><p class="eyebrow">Find your next plan</p><h2 id="culture-title">More than a night out.</h2></div><div><p class="body-copy">Music, wellness, community and the moments in between.</p></div></section>
 </main>
 <footer class="wrap"><span>Made For Us</span><p>Where culture connects.</p><p class="footer-links"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer>
@@ -901,271 +766,53 @@ new IntersectionObserver(([entry]) => {
 </script>
 <script>
 (() => {
-const scene = document.querySelector('.made-tree-scene');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* whole-page living network */
+const bg = document.createElement('canvas'); bg.className = 'made-bg-net'; bg.setAttribute('aria-hidden', 'true');
+document.body.prepend(bg);
+const bx = bg.getContext('2d'); let BW, BH, bn = [];
+function bgSize() { const r = Math.min(devicePixelRatio || 1, 2); BW = innerWidth; BH = innerHeight; bg.width = BW * r; bg.height = BH * r; bx.setTransform(r, 0, 0, r, 0, 0);
+  const n = Math.round(Math.min(70, BW * BH / 22000)); const hubs = Array.from({length: 4}, () => [Math.random() * BW, Math.random() * BH]); bn = [];
+  for (let i = 0; i < n; i++) { const [cx, cy] = hubs[i % 4]; bn.push({x: cx + (Math.random() - .5) * 320, y: cy + (Math.random() - .5) * 260, vx: (Math.random() - .5) * .14, vy: (Math.random() - .5) * .14, r: Math.random() * 1.4 + .5, g: Math.random() < .1}); } }
+function bgDraw() { bx.clearRect(0, 0, BW, BH);
+  for (const p of bn) { if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < -30 || p.x > BW + 30) p.vx *= -1; if (p.y < -30 || p.y > BH + 30) p.vy *= -1; } }
+  for (let i = 0; i < bn.length; i++) for (let j = i + 1; j < bn.length; j++) { const a = bn[i], b = bn[j], d = (a.x - b.x) ** 2 + (a.y - b.y) ** 2; if (d < 16000) { bx.strokeStyle = `rgba(156,217,255,${(1 - d / 16000) * .32})`; bx.lineWidth = .6; bx.beginPath(); bx.moveTo(a.x, a.y); bx.lineTo(b.x, b.y); bx.stroke(); } }
+  for (const p of bn) { bx.fillStyle = p.g ? 'rgba(255,212,119,.8)' : 'rgba(156,217,255,.7)'; bx.beginPath(); bx.arc(p.x, p.y, p.r, 0, 7); bx.fill(); }
+  if (!reduce && !document.hidden) requestAnimationFrame(bgDraw); }
+bgSize(); bgDraw(); addEventListener('resize', () => { bgSize(); if (reduce) bgDraw(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce) requestAnimationFrame(bgDraw); });
 
-const trees = [...scene.querySelectorAll('.cur8-culture-graph')];
-const gemRise = scene.querySelector('.cur8-gem-rise');
-const phone = document.querySelector('.demo-phone');
-let hasEmerged = false;
-
-function emergeFromPhone() {
-  if (hasEmerged || reducedMotion.matches || !gemRise.animate) return;
-  hasEmerged = true;
-  const start = phone.getBoundingClientRect();
-  const end = gemRise.getBoundingClientRect();
-  const fromX = start.left + start.width / 2 - end.left - end.width / 2;
-  const fromY = start.top + start.height * .78 - end.top - end.height / 2;
-  gemRise.animate([
-    {transform: `translate(-50%, -50%) translate(${fromX}px, ${fromY}px) rotateX(52deg) scale(.12)`, opacity: .2},
-    {transform: `translate(-50%, -50%) translate(${fromX * .62}px, ${fromY * .48}px) rotateX(26deg) scale(.54)`, opacity: 1, offset: .42},
-    {transform: 'translate(-50%, -50%) rotateX(0deg) scale(1)', opacity: 1}
-  ], {duration: 680, easing: 'cubic-bezier(.2,.7,.22,1)'});
+/* bottom: diamond connected to every category */
+const web = document.querySelector('.made-web'); if (!web) return;
+const cv = web.querySelector('.made-web-lines'), cx = cv.getContext('2d');
+const labels = [...web.querySelectorAll('.made-web-labels li')];
+let W, H, nodes = [], dust = [], t0 = performance.now(), visible = false, lit = -1, litAt = 0;
+function size() { const r = Math.min(devicePixelRatio || 1, 2); W = web.clientWidth; H = web.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  const mobile = W < 640; const rx = mobile ? W * .40 : W * .42, ry = H * .40;
+  nodes = labels.map((el, i) => { const a = (i / labels.length) * Math.PI * 2 - Math.PI / 2 + (i % 2 ? .12 : -.12); const k = i % 2 ? .78 : 1;
+    return {el, ax: W / 2 + Math.cos(a) * rx * k, ay: H / 2 + Math.sin(a) * ry * k, ph: Math.random() * 6.28, sp: .35 + Math.random() * .4, x: 0, y: 0}; });
+  dust = Array.from({length: mobile ? 26 : 44}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .2, vy: (Math.random() - .5) * .2, r: Math.random() * 1.3 + .4})); }
+function frame(now) {
+  const t = (now - t0) / 1000; cx.clearRect(0, 0, W, H);
+  const C = {x: W / 2, y: H / 2};
+  for (const n of nodes) { n.x = n.ax + (reduce ? 0 : Math.sin(t * n.sp + n.ph) * 9); n.y = n.ay + (reduce ? 0 : Math.cos(t * n.sp * .8 + n.ph) * 7); n.el.style.transform = `translate(${n.x}px,${n.y}px) translate(-50%,-50%)`; }
+  for (const d of dust) { if (!reduce) { d.x += d.vx; d.y += d.vy; if (d.x < 0 || d.x > W) d.vx *= -1; if (d.y < 0 || d.y > H) d.vy *= -1; } }
+  /* a gold pulse travels to one label at a time */
+  if (!reduce && now - litAt > 1800) { litAt = now; if (lit >= 0) labels[lit].classList.remove('is-lit'); lit = (lit + 1 + Math.floor(Math.random() * 3)) % labels.length; labels[lit].classList.add('is-lit'); }
+  const pulse = Math.min(1, (now - litAt) / 900);
+  nodes.forEach((n, i) => { const g = cx.createLinearGradient(C.x, C.y, n.x, n.y); g.addColorStop(0, 'rgba(255,212,119,.55)'); g.addColorStop(1, 'rgba(156,217,255,.25)');
+    cx.strokeStyle = g; cx.lineWidth = .9; cx.beginPath(); cx.moveTo(C.x, C.y); cx.lineTo(n.x, n.y); cx.stroke();
+    const m = nodes[(i + 1) % nodes.length]; cx.strokeStyle = 'rgba(156,217,255,.16)'; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(n.x, n.y); cx.lineTo(m.x, m.y); cx.stroke();
+    if (i === lit && !reduce) { cx.fillStyle = 'rgba(255,212,119,.95)'; cx.beginPath(); cx.arc(C.x + (n.x - C.x) * pulse, C.y + (n.y - C.y) * pulse, 2.4, 0, 7); cx.fill(); } });
+  for (const d of dust) { let best = null, bd = 9000; for (const n of nodes) { const dd = (n.x - d.x) ** 2 + (n.y - d.y) ** 2; if (dd < bd) { bd = dd; best = n; } }
+    if (best) { cx.strokeStyle = `rgba(156,217,255,${(1 - bd / 9000) * .3})`; cx.lineWidth = .5; cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(best.x, best.y); cx.stroke(); }
+    cx.fillStyle = 'rgba(156,217,255,.65)'; cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 7); cx.fill(); }
+  if (visible && !reduce && !document.hidden) requestAnimationFrame(frame);
 }
-
-new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting) emergeFromPhone();
-}, {rootMargin: '0px 0px 12% 0px', threshold: .06}).observe(scene);
-const initialGemAngle = .34;
-let gemAngle = initialGemAngle;
-const treeMotion = new Map(trees.map((tree) => {
-  const overlays = [...tree.querySelectorAll('.cur8-tree-ripple [data-tree-edge]')];
-  const branches = [...tree.querySelectorAll('.cur8-tree-branches [data-tree-edge]')].map((path, index) => ({
-    paths: [path, overlays[index]],
-    endpoints: path.dataset.treeEdge.split(' ').map(Number),
-  }));
-  return [tree, {
-    branches,
-    labels: [...tree.querySelectorAll('[data-tree-position]')].map((label) => ({
-      element: label,
-      origin: label.dataset.treePosition.split(' ').map(Number),
-      halfWidth: label.querySelector('text').textContent.length * 2.9,
-    })),
-    visible: false,
-    time: 0,
-    amplitude: tree.classList.contains('cur8-culture-graph--mobile') ? 17 : 29,
-  }];
-}));
-let treeFrame;
-let lastTreeFrame;
-
-function rippleTree(tree) {
-  if (!reducedMotion.matches) tree.classList.add('is-rippling');
-}
-
-function positionTree(tree, state) {
-  const { labels, branches, amplitude, time } = state;
-  const treeBounds = tree.getBoundingClientRect();
-  if (!treeBounds.width) return;
-  const gemBounds = gemRise.getBoundingClientRect();
-  const treeWidth = tree.viewBox.baseVal.width;
-  const scale = treeWidth / treeBounds.width;
-  const centerX = (gemBounds.left + gemBounds.width / 2 - treeBounds.left) * scale;
-  const centerY = (gemBounds.top + gemBounds.height / 2 - treeBounds.top) * scale;
-  const radiusX = gemBounds.width * scale * (.16 + .29 * Math.abs(Math.cos(gemAngle)));
-  const radiusY = Math.max(1, gemBounds.height * scale * .44);
-  const phase = time * Math.PI * 2 / 4900;
-  const moving = !reducedMotion.matches;
-  const gemPresent = gemRise.parentElement.classList.contains('is-lifting') || !moving;
-
-  const positions = labels.map(({ element, origin: [x, y], halfWidth }, index) => {
-    const vertical = (y - 10 - centerY) / (radiusY + 12);
-    const direction = x < centerX ? -1 : 1;
-    const clearance = radiusX * Math.sqrt(Math.max(0, 1 - vertical * vertical));
-    const intrusion = clearance + halfWidth + 5 - Math.abs(x - centerX);
-    const shift = index && gemPresent && Math.abs(vertical) < 1 ? Math.max(0, intrusion) : 0;
-    const orbit = index && gemPresent && moving ? Math.max(0, 1 - Math.hypot(
-      (x - centerX) / (radiusX + 115), (y - 10 - centerY) / (radiusY + 70),
-    )) : 0;
-    const angle = gemAngle + index * .38;
-    const drift = orbit * 16 * (.55 + .45 * Math.cos(angle));
-    const labelX = Math.min(treeWidth - halfWidth - 3, Math.max(halfWidth + 3, x + direction * (shift + drift)));
-    const labelY = y + (moving ? (orbit * 11 + Math.min(shift * .15, 3)) * Math.sin(angle) : 0);
-    element.setAttribute('transform', `translate(${labelX.toFixed(1)} ${labelY.toFixed(1)})`);
-    return [labelX, labelY];
-  });
-  branches.forEach(({ paths, endpoints: [parent, child] }, index) => {
-    const [x1, y1] = positions[parent];
-    const [x2, y2] = positions[child];
-    const midY = (y1 + y2) / 2;
-    const bend = moving ? amplitude * Math.sin(phase - index * .58) : 0;
-    const rise = moving ? amplitude * .23 * Math.sin(phase - index * .58 + .8) : 0;
-    const curve = `M${x1.toFixed(1)},${y1.toFixed(1)} C${(x1 + bend).toFixed(1)},${(midY - rise).toFixed(1)} ${(x2 - bend * .65).toFixed(1)},${(midY + rise).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
-    paths.forEach((path) => path.setAttribute('d', curve));
-  });
-}
-
-function driftBranches(now) {
-  if (lastTreeFrame === undefined || now - lastTreeFrame >= 32) {
-    const elapsed = lastTreeFrame === undefined ? 0 : Math.min(now - lastTreeFrame, 60);
-    lastTreeFrame = now;
-    for (const [tree, state] of treeMotion) {
-      if (!state.visible) continue;
-      state.time += elapsed;
-      positionTree(tree, state);
-    }
-  }
-  treeFrame = requestAnimationFrame(driftBranches);
-}
-
-function updateTreeMotion() {
-  cancelAnimationFrame(treeFrame);
-  lastTreeFrame = undefined;
-  if (document.hidden) return;
-  if (reducedMotion.matches) {
-    for (const [tree, state] of treeMotion) if (state.visible) positionTree(tree, state);
-  } else if ([...treeMotion.values()].some((state) => state.visible)) {
-    treeFrame = requestAnimationFrame(driftBranches);
-  }
-}
-
-const treeVisibility = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    const state = treeMotion.get(entry.target);
-    if (entry.isIntersecting && !state.visible) rippleTree(entry.target);
-    state.visible = entry.isIntersecting;
-  }
-  updateTreeMotion();
-}, { threshold: .15 });
-
-for (const tree of trees) {
-  treeVisibility.observe(tree);
-  tree.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') rippleTree(tree);
-  });
-  tree.addEventListener('animationend', (event) => {
-    if (event.animationName === 'cur8-branch-sway') tree.classList.remove('is-rippling');
-  });
-}
-document.addEventListener('visibilitychange', updateTreeMotion);
-window.addEventListener('resize', updateTreeMotion);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) {
-    trees.forEach((tree) => tree.classList.remove('is-rippling'));
-  }
-  updateTreeMotion();
-});
-
-const gemCanvas = scene.querySelector('.cur8-gem-mesh');
-const gemContext = gemCanvas.getContext('2d');
-const gemOutline = scene.querySelector('#cur8-logo-diamond');
-const contour = [];
-const meshFaces = [];
-
-function buildGemMesh() {
-  const segmentCount = 32;
-  const circumference = gemOutline.getTotalLength();
-  for (let index = 0; index < segmentCount; index++) {
-    const point = gemOutline.getPointAtLength(circumference * index / segmentCount);
-    contour.push([(point.x - 63) * 10, (point.y - 41) * 10]);
-  }
-  const ring = (scale, z) => contour.map(([x, y]) => [x * scale, y * scale, z]);
-  const rings = [ring(.79, 22), ring(1, 12), ring(1, -12), ring(.79, -22)];
-  meshFaces.push({ vertices: rings[0], normal: [0, 0, 1], cap: true });
-  meshFaces.push({ vertices: rings[3], normal: [0, 0, -1], cap: true });
-  for (let level = 0; level < rings.length - 1; level++) {
-    const top = rings[level];
-    const bottom = rings[level + 1];
-    for (let index = 0; index < segmentCount; index++) {
-      const next = (index + 1) % segmentCount;
-      const dx = contour[next][0] - contour[index][0];
-      const dy = contour[next][1] - contour[index][1];
-      const length = Math.hypot(dx, dy);
-      meshFaces.push({
-        vertices: [top[index], top[next], bottom[next], bottom[index]],
-        normal: [dy / length, -dx / length, level === 0 ? .82 : level === 2 ? -.82 : 0],
-        cap: false,
-      });
-    }
-  }
-}
-
-function renderGem(angle) {
-  const tilt = -.14;
-  const yawCos = Math.cos(angle), yawSin = Math.sin(angle);
-  const tiltCos = Math.cos(tilt), tiltSin = Math.sin(tilt);
-  const rotate = ([x, y, z]) => {
-    const depth = -x * yawSin + z * yawCos;
-    return [x * yawCos + z * yawSin, y * tiltCos - depth * tiltSin, depth * tiltCos + y * tiltSin];
-  };
-  const visible = meshFaces.flatMap(({ vertices, normal, cap }) => {
-    const [nx, ny, nz] = rotate(normal);
-    const rear = nz <= 0;
-    const points = vertices.map(rotate);
-    const depth = points.reduce((sum, point) => sum + point[2], 0) / points.length;
-    const length = Math.hypot(nx, ny, nz);
-    const light = Math.max(0, (-nx * .38 - ny * .52 + nz * .75) / length);
-    const highlight = Math.max(0, (nx * .28 - ny * .24 + nz * .93) / length) ** 14;
-    return [{ points, depth, light, highlight, cap, rear }];
-  }).sort((a, b) => a.depth - b.depth);
-
-  gemContext.setTransform(2, 0, 0, 2, 0, 0);
-  gemContext.clearRect(0, 0, 200, 200);
-  const gold = (value, alpha) => `hsl(44 92% ${Math.max(14, Math.min(97, value))}% / ${alpha})`;
-  for (const { points, light, highlight, cap, rear } of visible) {
-    const base = 37 + light * 35;
-    const reflection = 47 * Math.sin(angle + .25);
-    const transmission = rear ? .18 : cap ? .43 : .68;
-    const rim = rear ? .18 : cap ? .34 : .74;
-    const gradient = gemContext.createLinearGradient(32 + reflection, 21, 166 + reflection, 170);
-    gradient.addColorStop(0, gold(base + 22, rim));
-    gradient.addColorStop(.27, gold(base - 3, transmission));
-    gradient.addColorStop(.43, gold(base + 7, transmission * .66));
-    gradient.addColorStop(.49, gold(base + 24 + highlight * 23, rear ? .24 : .9));
-    gradient.addColorStop(.535, gold(base + 12, transmission));
-    gradient.addColorStop(.72, `hsl(51 86% ${base + 6}% / ${transmission * .62})`);
-    gradient.addColorStop(1, gold(base - 12, rim));
-
-    gemContext.beginPath();
-    points.forEach(([x, y, z], index) => {
-      const perspective = 440 / (440 - z);
-      const point = [100 + x * perspective, 100 + y * perspective];
-      if (index === 0) gemContext.moveTo(...point);
-      else gemContext.lineTo(...point);
-    });
-    gemContext.closePath();
-    gemContext.fillStyle = gradient;
-    gemContext.strokeStyle = cap && !rear ? gold(base + 29, .66) : gradient;
-    gemContext.lineWidth = cap ? .95 : .36;
-    gemContext.stroke();
-    gemContext.fill();
-  }
-}
-
-let gemFrame;
-let gemTime = 0;
-let lastGemFrame;
-let sceneInView = false;
-
-function animateGem(time) {
-  if (lastGemFrame === undefined || time - lastGemFrame >= 30) {
-    if (lastGemFrame !== undefined) gemTime += Math.min(time - lastGemFrame, 55);
-    lastGemFrame = time;
-    gemAngle = initialGemAngle + gemTime * Math.PI * 2 / 8000;
-    renderGem(gemAngle);
-  }
-  gemFrame = requestAnimationFrame(animateGem);
-}
-
-function updateGemAnimation() {
-  cancelAnimationFrame(gemFrame);
-  lastGemFrame = undefined;
-  if (sceneInView && !document.hidden && !reducedMotion.matches) {
-    gemFrame = requestAnimationFrame(animateGem);
-  }
-}
-
-if (gemContext) {
-  buildGemMesh();
-  renderGem(initialGemAngle);
-  gemCanvas.parentElement.classList.add('has-mesh');
-  new IntersectionObserver(([entry]) => {
-    sceneInView = entry.isIntersecting;
-    updateGemAnimation();
-  }, { threshold: .27 }).observe(scene);
-  document.addEventListener('visibilitychange', updateGemAnimation);
-  reducedMotion.addEventListener('change', updateGemAnimation);
-}
+size(); frame(performance.now());
+new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(frame); }, {threshold: .05}).observe(web);
+addEventListener('resize', () => { size(); frame(performance.now()); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) requestAnimationFrame(frame); });
 })();
 </script>
 <script>
@@ -1280,6 +927,21 @@ function addYourSlide() {
   s.innerHTML = `<div class="phone-card"><div class="try-your-flyer"><small>PRESENTED BY YOU</small>YOUR<br>EVENT<small>TICKETS IN BIO</small></div></div><div class="phone-event"><h2 class="card-title">Your Event</h2><p>Tonight · 10:00 PM</p></div>`;
   deck.prepend(s);
 }
+
+/* ---- mouse drag to swipe on computers ---- */
+let dragX = null, dragLeft = 0, dragMoved = false;
+deck.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; dragX = e.clientX; dragLeft = deck.scrollLeft; dragMoved = false; });
+addEventListener('pointermove', (e) => { if (dragX === null) return; const dx = e.clientX - dragX; if (!dragMoved && Math.abs(dx) > 5) { dragMoved = true; deck.style.scrollSnapType = 'none'; deck.style.cursor = 'grabbing'; } if (dragMoved) { e.preventDefault(); deck.scrollLeft = dragLeft - dx; } });
+addEventListener('pointerup', (e) => { if (dragX === null) return; const dx = e.clientX - dragX; dragX = null; deck.style.cursor = '';
+  if (!dragMoved) return;
+  const slidesNow = [...deck.querySelectorAll('.phone-slide')]; const b = deck.getBoundingClientRect(); const mid = b.left + b.width / 2;
+  let cur = 0, best = 1e9; slidesNow.forEach((sl, i) => { const r = sl.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < best) { best = d; cur = i; } });
+  if (Math.abs(dx) > 30 && best < 30) cur = Math.max(0, Math.min(slidesNow.length - 1, cur + (dx < 0 ? 1 : -1)));
+  const r = slidesNow[cur].getBoundingClientRect(); const left = deck.scrollLeft + r.left - b.left + (r.width - b.width) / 2;
+  deck.scrollTo({ left, behavior: 'smooth' }); setTimeout(() => { deck.style.scrollSnapType = ''; }, 450); });
+deck.addEventListener('click', (e) => { if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; } }, true);
+deck.addEventListener('dragstart', (e) => e.preventDefault());
+deck.style.cursor = 'grab';
 
 /* ---- swipe detection ---- */
 let userTouched = false;
