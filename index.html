@@ -330,6 +330,66 @@ body:has(.made-drawer[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(2.45rem, 10vw, 3.75rem); }
   .demo-phone { width: min(89%, 320px); }
 }
+/* ---- Try it: interactive phone ---- */
+.try-panel{position:absolute;left:0;right:0;top:12.2cqw;bottom:17cqw;z-index:5;background:#0b1420;display:none;flex-direction:column;overflow:auto;padding:2cqw 5cqw 4cqw;color:#e8f5ff;font:500 3.4cqw/1.35 system-ui,sans-serif}
+.try-panel.is-open{display:flex;animation:try-in .25s ease-out}
+@keyframes try-in{from{opacity:0;transform:translateY(2cqw)}}
+.try-panel h3{margin:1cqw 0 1cqw;font:820 7cqw/1 "Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif;letter-spacing:-.01em}
+.try-panel .try-sub{margin:0 0 3cqw;color:#a9bdd3;font-size:3.1cqw}
+.try-dia{width:.32em;height:.32em;margin-left:.06em;vertical-align:baseline;overflow:visible}
+.try-back{align-self:flex-start;width:9.5cqw;height:9.5cqw;border-radius:50%;border:1px solid var(--chrome-line);background:var(--chrome);color:#e8f5ff;font-size:5cqw;cursor:pointer;display:grid;place-items:center;margin-bottom:2cqw}
+.try-detail-flyer{height:46cqw;border-radius:5cqw;background:#101c2e;display:flex;justify-content:center;overflow:hidden}
+.try-detail-flyer img{height:100%;width:auto;object-fit:contain}
+.try-detail-card{margin-top:-6cqw;position:relative;border-radius:5cqw;padding:4cqw;border:1px solid #9fcaeb80;background:linear-gradient(140deg,#14284c,#23406f 60%,#3a5f92)}
+.try-detail-card h3{font-size:6.4cqw;margin:0 0 2cqw}
+.try-detail-card p{margin:0;padding-top:2cqw;border-top:1px solid #9fcaeb44;font-size:3cqw;color:#cfe3f5}
+.try-detail-bar{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:2cqw;border-radius:5cqw;padding:2cqw 2cqw 2cqw 4cqw;border:1px solid #9fcaeb55;background:#142442;font-size:2.8cqw;color:#a9bdd3}
+.try-gold{border:0;border-radius:100px;padding:3cqw 4.5cqw;background:linear-gradient(90deg,#ffe29a,#ffc65a 60%,#f5ae45);color:#09111e;font:800 3.4cqw/1 system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center}
+.try-gold:disabled{opacity:.4;cursor:default}
+.try-pocket-item{display:flex;gap:3cqw;align-items:center;padding:2cqw;border-radius:4cqw;border:1px solid #9fcaeb44;background:#122038;margin-bottom:2.4cqw}
+.try-pocket-item img{width:12cqw;height:16cqw;object-fit:cover;border-radius:2cqw}
+.try-pocket-item b{display:block;font-size:3.3cqw;line-height:1.15}
+.try-pocket-item span{font-size:2.8cqw;color:#a9bdd3}
+.try-empty{margin:8cqw 2cqw;text-align:center;color:#a9bdd3}
+.try-drop{text-align:center}
+.try-drop .try-eyebrow{color:var(--gold,#ffc65a);font:800 2.6cqw/1 system-ui,sans-serif;letter-spacing:.2em;margin:1cqw 0 1.5cqw}
+.try-box{border-radius:6cqw;padding:2px;background:linear-gradient(160deg,#9cd9ff,#3b5ba8 50%,#ffc65a)}
+.try-boxin{border-radius:calc(6cqw - 2px);background:#0c1730;padding:4cqw;display:flex;flex-direction:column;gap:2.6cqw;align-items:center}
+.try-gift{position:relative;width:30cqw;height:23cqw}
+.try-gift svg{width:100%;height:100%}
+.try-drop-flyer{position:absolute;left:50%;top:-12cqw;width:11cqw;height:14cqw;margin-left:-5.5cqw;border-radius:1.5cqw;background:linear-gradient(160deg,#ffc65a,#d9861f);opacity:0;transition:transform .9s cubic-bezier(.5,0,.6,1),opacity .3s}
+.try-gift.is-dropping .try-drop-flyer{opacity:1;transform:translateY(17cqw) scale(.8)}
+.try-gift.is-dropping .try-drop-flyer.is-in{opacity:0}
+.try-add{width:100%;border:1.5px dashed #9cd9ff80;border-radius:4cqw;padding:3cqw;background:none;color:#e8f5ff;font:inherit;cursor:pointer}
+.try-add b{display:block;font-size:3.6cqw}.try-add span{font-size:2.8cqw;color:#9cd9ff}
+.try-add.is-done{border-style:solid;border-color:#ffc65a;display:flex;align-items:center;gap:3cqw;text-align:left}
+.try-add.is-done i{width:10cqw;height:13cqw;border-radius:1.5cqw;flex:none;background:linear-gradient(160deg,#ffc65a,#d9861f)}
+.try-field{width:100%;text-align:left;border:1px solid #9cd9ff5c;border-radius:3cqw;padding:3cqw;font-size:3cqw;color:#7fa6c9;cursor:text;min-height:10cqw}
+.try-field.is-done{color:#e8f5ff}
+.try-done{display:none;flex-direction:column;align-items:center;gap:2cqw;padding:3cqw 1cqw}
+.try-done.is-on{display:flex}
+.try-done p{margin:0;color:#a9bdd3;font-size:3.2cqw}
+.try-toast{position:absolute;z-index:8;left:50%;top:14cqw;transform:translate(-50%,-3cqw);opacity:0;padding:2cqw 4cqw;border-radius:100px;background:#13223f;border:1px solid #ffc65a;font:700 3cqw/1.2 system-ui,sans-serif;color:#e8f5ff;white-space:nowrap;transition:.3s;pointer-events:none}
+.try-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.try-ring{position:absolute;z-index:9;width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:50%;border:3px solid #ffc65a;background:#ffc65a26;box-shadow:0 0 20px #ffc65aaa;pointer-events:none;opacity:0;transition:left .35s,top .35s,opacity .3s}
+.try-ring.is-on{opacity:1;animation:try-pulse 1.6s ease-out infinite}
+@keyframes try-pulse{0%{transform:scale(.75)}100%{transform:scale(1.3);opacity:.2}}
+.phone-nav .try-count{position:absolute;top:-1cqw;right:2cqw;min-width:4cqw;height:4cqw;border-radius:2cqw;background:#ffc65a;color:#09111e;font:800 2.6cqw/4cqw system-ui,sans-serif;text-align:center;padding:0 .8cqw}
+.phone-nav > *{position:relative}
+.try-slide-yours .phone-card{display:grid;place-items:center;background:linear-gradient(160deg,#ffc65a,#d9861f 75%)}
+.try-slide-yours .try-your-flyer{color:#09111e;text-align:center;font:900 9cqw/.95 "Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif}
+.try-slide-yours .try-your-flyer small{display:block;font:800 2.6cqw/1.4 system-ui,sans-serif;letter-spacing:.18em;margin:2cqw 0}
+.try-bar{width:min(96%,360px);margin:18px auto 0;text-align:center}
+.try-paths{display:inline-flex;gap:4px;padding:5px;border-radius:100px;border:1px solid var(--line,#9fcaeb40);background:#0c1730cc}
+.try-paths button{font:700 15px/1 system-ui,sans-serif;border:0;border-radius:100px;padding:11px 16px;background:none;color:#a9bdd3;cursor:pointer}
+.try-paths button[aria-pressed="true"]{background:#ffc65a;color:#09111e}
+.try-tip{margin:12px 0 0;padding:11px 14px;border-radius:14px;border:1px solid #ffc65a;background:#0c1730e6;font:650 15px/1.35 system-ui,sans-serif;color:#e8f5ff}
+.try-tip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffc65a;margin-right:8px;vertical-align:middle}
+.try-progress{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.try-progress i{width:7px;height:7px;transform:rotate(45deg);background:#9fcaeb40}
+.try-progress i.is-done{background:#ffc65a}
+.try-label{display:block;margin-bottom:10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9cd9ff}
+@media (prefers-reduced-motion: reduce){.try-ring.is-on{animation:none}.try-panel.is-open{animation:none}.try-drop-flyer{transition:none}}
 </style><link rel="stylesheet" href="/made-motion.css">
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="atmosphere" aria-hidden="true"></div>
@@ -348,7 +408,7 @@ body:has(.made-drawer[open]) { overflow: hidden; }
   <button class="menu-close" type="button" aria-label="Close navigation" autofocus>×</button>
   <nav class="main-nav" aria-label="Main navigation">
     <a href="https://explore.4us.co/">Explore</a>
-    <a href="https://cur8.4us.co/#start-hosting">Add your event</a>
+    <a href="https://cur8.4us.co/submit/#drop-box">Drop your event</a>
     <a href="https://cur8.4us.co/">Curators</a>
   </nav>
 </dialog>
@@ -1072,4 +1132,170 @@ if (gemContext) {
 }
 })();
 </script>
+<script>
+(() => {
+const screen = document.querySelector('.demo-screen');
+const phone = document.querySelector('.demo-phone');
+const deck = screen.querySelector('.phone-deck');
+const nav = screen.querySelector('.phone-nav');
+if (!screen || !deck || !nav) return;
+const DIA = '<svg class="try-dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="#FFC65A"/></svg>';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const info = (slide) => ({
+  title: slide.querySelector('.card-title')?.textContent.trim() || 'Your Event',
+  when: slide.querySelector('.phone-event p')?.textContent.trim() || '',
+  img: slide.querySelector('.phone-card img')?.getAttribute('src') || '',
+});
+const slideOf = (el) => el.closest('.phone-slide');
+const state = { path: 'go', step: 0, saved: new Map(), swiped: false, view: 'explore', flyer: false, link: false, dropped: false };
+
+/* ---- panels inside the phone ---- */
+const panel = (cls, html) => { const p = document.createElement('div'); p.className = 'try-panel ' + cls; p.innerHTML = html; screen.append(p); return p; };
+const pDetail = panel('try-detail', '');
+const pPocket = panel('try-pocket', '');
+const pYou = panel('try-you', `<h3>You</h3><p class="try-sub">Browse first, sign up later${DIA}</p><div class="try-pocket-item" style="display:block">No account needed to explore events or drop yours in the Box. Make one when you want your saves on every device${DIA}</div><a class="try-gold" style="margin-top:auto" href="https://apps.apple.com/app/id6740416497" target="_blank" rel="noopener">Get the app</a>`);
+const pDrop = panel('try-drop', `
+  <div class="try-eyebrow">EVENT DROP BOX</div>
+  <h3>Drop it in the Box${DIA}</h3>
+  <p class="try-sub">Your flyer and your link${DIA} That's all it takes.</p>
+  <div class="try-box"><div class="try-boxin">
+    <div class="try-gift"><div class="try-drop-flyer"></div>
+      <svg viewBox="0 0 110 84" aria-hidden="true"><path d="M20 34 L55 24 L90 34 L90 74 L55 82 L20 74 Z" fill="#1C3566" stroke="#9CD9FF" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 34 L55 44 L90 34 M55 44 L55 82" fill="none" stroke="#9CD9FF" stroke-width="2.5"/><path d="M20 34 L6 22 L41 12 L55 24 Z M90 34 L104 22 L69 12 L55 24 Z" fill="#26447D" stroke="#9CD9FF" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 56 L41 62 L47 65 L41 68 L38 74 L35 68 L29 65 L35 62 Z" fill="#FFC65A"/></svg></div>
+    <div class="try-form" style="width:100%;display:flex;flex-direction:column;gap:2.6cqw">
+      <button class="try-add" type="button"><b>Add your flyer</b><span>Tap to choose · up to 4 images</span></button>
+      <div class="try-field" role="button" tabindex="0">Ticket or RSVP link</div>
+      <button class="try-gold try-send" type="button" disabled>Drop it in the Box</button>
+    </div>
+    <div class="try-done"><h3 style="margin:0">Dropped${DIA}</h3><p>We'll take a quick look and put it on Explore for the community to find${DIA}</p><button class="try-gold try-see" type="button">See it on Explore</button></div>
+  </div></div>`);
+const toastEl = document.createElement('div'); toastEl.className = 'try-toast'; screen.append(toastEl);
+const ring = document.createElement('div'); ring.className = 'try-ring'; ring.setAttribute('aria-hidden', 'true'); screen.append(ring);
+let toastTimer;
+function toast(html) { toastEl.innerHTML = html; toastEl.classList.add('is-on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 1700); }
+
+/* ---- bottom nav: Explore, Pocket, Drop Box, You ---- */
+const tabs = [...nav.children];
+const dropIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13 6 6.5h12l2.5 6.5v6h-17z"/><path d="M3.5 13H9l1 2h4l1-2h5.5M12 2.5V9M9.5 6.5 12 9l2.5-2.5"/></svg>';
+if (tabs[2]) { tabs[2].innerHTML = dropIcon + '<span>Drop Box</span>'; tabs[2].setAttribute('aria-label', 'Drop Box'); tabs[2].setAttribute('href', 'https://cur8.4us.co/submit/#drop-box'); }
+const views = ['explore', 'pocket', 'drop', 'you'];
+const count = document.createElement('span'); count.className = 'try-count'; count.hidden = true; tabs[1]?.append(count);
+tabs.forEach((tab, i) => tab.addEventListener('click', (e) => { e.preventDefault(); show(views[i]); }));
+
+function show(view) {
+  state.view = view;
+  [pDetail, pPocket, pDrop, pYou].forEach((p) => p.classList.remove('is-open'));
+  ({ detail: pDetail, pocket: pPocket, drop: pDrop, you: pYou })[view]?.classList.add('is-open');
+  tabs.forEach((t, i) => t.classList.toggle('is-active', views[i] === (view === 'detail' ? 'explore' : view)));
+  if (view === 'pocket') renderPocket();
+  setTimeout(advance, 260);
+}
+
+/* ---- flyer actions ---- */
+screen.addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a || !screen.contains(a) || nav.contains(a) || a.closest('.try-panel')) return;
+  const slide = slideOf(a);
+  if (a.closest('.phone-filters')) { e.preventDefault(); toast('Filter by vibe and date in the app' + DIA); return; }
+  if (!slide) return;
+  e.preventDefault();
+  const label = a.getAttribute('aria-label') || '';
+  if (label.startsWith('Share')) { toast('Link copied' + DIA + ' Send it to the group chat'); return; }
+  if (label.startsWith('Save')) {
+    const ev = info(slide);
+    if (state.saved.has(ev.title)) { state.saved.delete(ev.title); a.style.color = ''; toast('Removed from Pocket'); }
+    else { state.saved.set(ev.title, ev); a.style.color = '#ffc65a'; toast('Saved to your Pocket' + DIA); }
+    count.textContent = state.saved.size; count.hidden = !state.saved.size; advance(); return;
+  }
+  openDetail(slide);
+});
+function openDetail(slide) {
+  const ev = info(slide);
+  pDetail.innerHTML = `<button class="try-back" type="button" aria-label="Back">‹</button>
+    <div class="try-detail-flyer">${ev.img ? `<img src="${esc(ev.img)}" alt="">` : ''}</div>
+    <div class="try-detail-card"><h3>${esc(ev.title)}</h3>${ev.when ? `<p>${esc(ev.when)}</p>` : ''}</div>
+    <div class="try-detail-bar" style="margin-top:3cqw"><span>Tickets and RSVPs open on the organizer's page${DIA}</span><a class="try-gold" href="https://explore.4us.co/" target="_blank" rel="noopener">Get tickets</a></div>`;
+  pDetail.querySelector('.try-back').onclick = () => show('explore');
+  show('detail');
+}
+function renderPocket() {
+  const items = [...state.saved.values()];
+  pPocket.innerHTML = `<h3>Pocket</h3><p class="try-sub">Everything you saved, in one place${DIA}</p>` + (items.length
+    ? items.map((ev) => `<div class="try-pocket-item">${ev.img ? `<img src="${esc(ev.img)}" alt="">` : ''}<div><b>${esc(ev.title)}</b><span>${esc(ev.when || 'Saved')}</span></div></div>`).join('')
+    : `<p class="try-empty">Nothing saved yet<br>Tap the heart on any flyer and it lands here${DIA}</p>`);
+}
+
+/* ---- drop box demo (nothing is sent) ---- */
+const addBtn = pDrop.querySelector('.try-add'), field = pDrop.querySelector('.try-field'), send = pDrop.querySelector('.try-send');
+const ready = () => { send.disabled = !(state.flyer && state.link); };
+addBtn.onclick = () => { if (state.flyer) return; state.flyer = true; addBtn.classList.add('is-done'); addBtn.innerHTML = `<i></i><div><b>your-flyer.jpg</b><span>Looks good${DIA}</span></div>`; ready(); advance(); };
+function typeLink() { if (state.link || field.dataset.typing) return; field.dataset.typing = '1'; const txt = 'https://tix.link/your-event'; let i = 0; field.classList.add('is-done'); field.textContent = '';
+  const t = setInterval(() => { field.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(t); state.link = true; ready(); advance(); } }, 26); }
+field.onclick = typeLink; field.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); typeLink(); } };
+send.onclick = () => {
+  const gift = pDrop.querySelector('.try-gift'), fl = pDrop.querySelector('.try-drop-flyer');
+  gift.classList.add('is-dropping'); pDrop.querySelector('.try-form').style.opacity = '.3';
+  setTimeout(() => fl.classList.add('is-in'), 850);
+  setTimeout(() => { pDrop.querySelector('.try-form').style.display = 'none'; pDrop.querySelector('.try-done').classList.add('is-on'); state.dropped = true; addYourSlide(); advance(); }, 1150);
+};
+pDrop.querySelector('.try-see').onclick = () => { show('explore'); const y = deck.querySelector('.try-slide-yours'); if (y) deck.scrollTo({ left: 0, behavior: 'smooth' }); toast('Your event is on Explore' + DIA); };
+function addYourSlide() {
+  if (deck.querySelector('.try-slide-yours')) return;
+  const s = document.createElement('article'); s.className = 'phone-slide try-slide-yours';
+  s.innerHTML = `<div class="phone-card"><div class="try-your-flyer"><small>PRESENTED BY YOU</small>YOUR<br>EVENT<small>TICKETS IN BIO</small></div></div><div class="phone-event"><h2 class="card-title">Your Event</h2><p>Tonight · 10:00 PM</p></div>`;
+  deck.prepend(s);
+}
+
+/* ---- swipe detection ---- */
+let userTouched = false;
+['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((ev) => deck.addEventListener(ev, () => { userTouched = true; }, { passive: true }));
+let startLeft = null;
+deck.addEventListener('scroll', () => { if (!userTouched) return; if (startLeft === null) startLeft = deck.scrollLeft; if (Math.abs(deck.scrollLeft - startLeft) > 40 && !state.swiped) { state.swiped = true; advance(); } }, { passive: true });
+
+/* ---- guided steps ---- */
+const curSlideAction = (n) => () => { const b = deck.getBoundingClientRect(); const mid = b.left + b.width / 2; let best, d = 1e9;
+  deck.querySelectorAll('.phone-slide').forEach((s) => { const r = s.getBoundingClientRect(); const dd = Math.abs(r.left + r.width / 2 - mid); if (dd < d) { d = dd; best = s; } });
+  return best?.querySelectorAll('.flyer-actions a')[n] || best?.querySelector('.phone-event a'); };
+const curDetails = () => { const el = curSlideAction(0)(); return slideOf(el || deck)?.querySelector('.phone-event a'); };
+const PATHS = {
+  go: [
+    { tip: 'Swipe the flyers to browse', el: () => deck, done: () => state.swiped },
+    { tip: 'Tap the heart to save one', el: curSlideAction(1), done: () => state.saved.size > 0 },
+    { tip: 'Open Pocket to see your saves', el: () => tabs[1], done: () => state.view === 'pocket' },
+    { tip: 'Back to Explore, then tap Details', el: () => state.view === 'explore' ? curDetails() : tabs[0], done: () => state.view === 'detail' },
+  ],
+  host: [
+    { tip: 'Tap Drop Box at the bottom', el: () => tabs[2], done: () => state.view === 'drop' },
+    { tip: 'Add your flyer', el: () => addBtn, done: () => state.flyer },
+    { tip: 'Add your ticket or RSVP link', el: () => field, done: () => state.link },
+    { tip: 'Drop it in the Box', el: () => send, done: () => state.dropped },
+    { tip: 'See your event on Explore', el: () => state.view === 'drop' ? pDrop.querySelector('.try-see') : null, done: () => state.dropped && state.view === 'explore' },
+  ],
+};
+const bar = document.createElement('div'); bar.className = 'try-bar';
+bar.innerHTML = `<span class="try-label">Try it right here</span><div class="try-paths" role="group" aria-label="Choose a path"><button type="button" data-path="go" aria-pressed="true">I'm going out</button><button type="button" data-path="host" aria-pressed="false">I'm hosting</button></div><p class="try-tip" aria-live="polite"></p><div class="try-progress" aria-hidden="true"></div>`;
+phone.after(bar);
+const tip = bar.querySelector('.try-tip'), prog = bar.querySelector('.try-progress');
+bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { state.path = b.dataset.path; state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show('explore'); });
+function advance() {
+  const steps = PATHS[state.path];
+  while (state.step < steps.length && steps[state.step].done()) state.step++;
+  prog.innerHTML = steps.map((_, i) => `<i class="${i < state.step ? 'is-done' : ''}"></i>`).join('');
+  if (state.step >= steps.length) {
+    ring.classList.remove('is-on');
+    tip.innerHTML = state.path === 'go' ? `That's Explore${DIA} <a href="https://apps.apple.com/app/id6740416497" target="_blank" rel="noopener" style="color:#ffc65a">Get the app</a>` : `Host it anywhere${DIA} Show up on 4Us${DIA} <a href="https://cur8.4us.co/submit/#drop-box" style="color:#ffc65a">Drop yours</a>`;
+    return;
+  }
+  const s = steps[state.step]; tip.textContent = s.tip;
+  const el = s.el(); if (!el) { ring.classList.remove('is-on'); return; }
+  const sr = screen.getBoundingClientRect(), r = el.getBoundingClientRect();
+  let x = r.left - sr.left + r.width / 2, y = r.top - sr.top + r.height / 2;
+  if (el === deck) y = r.top - sr.top + r.height * .45;
+  ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.classList.add('is-on');
+}
+deck.addEventListener('scroll', () => { clearTimeout(deck._t); deck._t = setTimeout(advance, 120); }, { passive: true });
+addEventListener('resize', advance);
+setTimeout(advance, 600);
+})();
+</script>
+
 </body></html>
