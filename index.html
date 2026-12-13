@@ -424,10 +424,10 @@ body nav.four-foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     aria-haspopup="dialog" aria-controls="made-navigation" aria-expanded="false">
     <span class="menu-icon" aria-hidden="true"></span>
   </button>
-</header><nav class="four-links" aria-label="4Us sites"><a href="https://made.4us.co/">Home</a><a href="https://explore.4us.co/">Explore</a><a href="https://curate.4us.co/">Hosting</a><a href="https://made.4us.co/#get-app">Get the app</a></nav>
+</header><nav class="four-links" aria-label="4Us sites"><a href="https://made.4us.co/">Home</a><a href="https://explore.4us.co/">Explore</a><a href="https://made.4us.co/#get-app">Hosting</a><a href="https://made.4us.co/#get-app">Get the app</a></nav>
 <dialog class="made-drawer" id="made-navigation" aria-label="Navigation">
   <button class="menu-close" type="button" aria-label="Close navigation" autofocus>×</button>
-  <nav class="main-nav" aria-label="Main navigation"><a href="https://made.4us.co/">Home</a><a href="https://explore.4us.co/">Explore</a><a href="https://curate.4us.co/">Hosting</a><a href="https://made.4us.co/#get-app">Get the app</a><a href="https://curate.4us.co/submit/">Add your event</a></nav>
+  <nav class="main-nav" aria-label="Main navigation"><a href="https://made.4us.co/">Home</a><a href="https://explore.4us.co/">Explore</a><a href="https://made.4us.co/#get-app">Hosting</a><a href="https://made.4us.co/#get-app">Get the app</a><a href="https://curate.4us.co/submit/">Add your event</a></nav>
 </dialog>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
@@ -866,9 +866,9 @@ const views = ['explore', 'pocket', 'drop', 'you'];
 const count = document.createElement('span'); count.className = 'try-count'; count.hidden = true; tabs[1]?.append(count);
 tabs.forEach((tab, i) => tab.addEventListener('click', (e) => { if(!state.guided || i===3 || (i===2 && state.path!=="host"))return; e.preventDefault(); show(views[i]); }));
 
-const LIVE_DROP = 'https://cur8.4us.co/submit/#drop-box';
+const APP_DOWNLOAD = 'https://made.4us.co/#get-app';
 function show(view) {
-  if (view === 'drop') { location.href = LIVE_DROP; return; }
+  if (view === 'drop') { location.href = APP_DOWNLOAD; return; }
   state.view = view;
   [pDetail, pPocket, pDrop, pYou].forEach((p) => p.classList.remove('is-open'));
   ({ detail: pDetail, pocket: pPocket, drop: pDrop, you: pYou })[view]?.classList.add('is-open');
@@ -975,7 +975,7 @@ const bar = document.createElement('div'); bar.className = 'try-bar';
 bar.innerHTML = `<span class="try-label">Try it right here</span><div class="try-paths" role="group" aria-label="Choose a path"><button type="button" data-path="go" aria-pressed="true">I'm going out</button><button type="button" data-path="host" aria-pressed="false">I'm hosting →</button></div><p class="try-tip" aria-live="polite"></p><div class="try-progress" aria-hidden="true"></div>`;
 phone.after(bar);
 const tip = bar.querySelector('.try-tip'), prog = bar.querySelector('.try-progress');
-bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { if (b.dataset.path === 'host') { location.href = LIVE_DROP; return; } state.guided=true;state.path = b.dataset.path;setGuideTab(state.path==='host'); state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(state.path === 'host' ? 'drop' : 'explore'); });
+bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { if (b.dataset.path === 'host') { location.href = APP_DOWNLOAD; return; } state.guided=true;state.path = b.dataset.path;setGuideTab(state.path==='host'); state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(state.path === 'host' ? 'drop' : 'explore'); });
 function advance() {
   const steps = PATHS[state.path];
   while (state.step < steps.length && steps[state.step].done()) state.step++;
