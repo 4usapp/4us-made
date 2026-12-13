@@ -391,7 +391,7 @@ body:has(.made-drawer[open]) { overflow: hidden; }
 .try-label{display:block;margin-bottom:10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9cd9ff}
 @media (prefers-reduced-motion: reduce){.try-ring.is-on{animation:none}.try-panel.is-open{animation:none}.try-drop-flyer{transition:none}}
 /* ---- Living network: whole page + bottom web ---- */
-.made-bg-net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}
+.made-bg-net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
 main,footer,.site-header{position:relative;z-index:1}
 .made-web{position:relative;height:clamp(440px,52vw,560px);margin:10px auto 0;max-width:1100px;overflow:hidden}
 .made-web-lines{position:absolute;inset:0;width:100%;height:100%}
@@ -774,11 +774,20 @@ const bg = document.createElement('canvas'); bg.className = 'made-bg-net'; bg.se
 document.body.prepend(bg);
 const bx = bg.getContext('2d'); let BW, BH, bn = [];
 function bgSize() { const r = Math.min(devicePixelRatio || 1, 2); BW = innerWidth; BH = innerHeight; bg.width = BW * r; bg.height = BH * r; bx.setTransform(r, 0, 0, r, 0, 0);
-  const n = Math.round(Math.min(70, BW * BH / 22000)); const hubs = Array.from({length: 4}, () => [Math.random() * BW, Math.random() * BH]); bn = [];
-  for (let i = 0; i < n; i++) { const [cx, cy] = hubs[i % 4]; bn.push({x: cx + (Math.random() - .5) * 320, y: cy + (Math.random() - .5) * 260, vx: (Math.random() - .5) * .14, vy: (Math.random() - .5) * .14, r: Math.random() * 1.4 + .5, g: Math.random() < .1}); } }
+  const n = Math.round(Math.min(120, BW * BH / 12000)); const hubs = Array.from({length: 5}, () => [Math.random() * BW, Math.random() * BH]); bn = [];
+  for (let i = 0; i < n; i++) { const [cx, cy] = hubs[i % 5]; bn.push({x: cx + (Math.random() - .5) * 380, y: cy + (Math.random() - .5) * 320, vx: (Math.random() - .5) * .9, vy: (Math.random() - .5) * .9, r: Math.random() * 1.8 + .7, g: Math.random() < .14}); } }
+let mx = -9999, my = -9999, pulses = [];
+addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, {passive: true});
+addEventListener('pointerleave', () => { mx = my = -9999; });
 function bgDraw() { bx.clearRect(0, 0, BW, BH);
-  for (const p of bn) { if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < -30 || p.x > BW + 30) p.vx *= -1; if (p.y < -30 || p.y > BH + 30) p.vy *= -1; } }
-  for (let i = 0; i < bn.length; i++) for (let j = i + 1; j < bn.length; j++) { const a = bn[i], b = bn[j], d = (a.x - b.x) ** 2 + (a.y - b.y) ** 2; if (d < 16000) { bx.strokeStyle = `rgba(156,217,255,${(1 - d / 16000) * .32})`; bx.lineWidth = .6; bx.beginPath(); bx.moveTo(a.x, a.y); bx.lineTo(b.x, b.y); bx.stroke(); } }
+  const tt = performance.now() / 1000;
+  for (const p of bn) { if (!reduce) { p.x += p.vx + Math.sin(tt * .7 + p.y * .01) * .35; p.y += p.vy + Math.cos(tt * .6 + p.x * .01) * .35;
+      const dx = mx - p.x, dy = my - p.y, dd = dx * dx + dy * dy; if (dd < 40000) { p.x += dx * .012; p.y += dy * .012; }
+      if (p.x < -30 || p.x > BW + 30) p.vx *= -1; if (p.y < -30 || p.y > BH + 30) p.vy *= -1; } }
+  const L = 24000; const links = [];
+  for (let i = 0; i < bn.length; i++) for (let j = i + 1; j < bn.length; j++) { const a = bn[i], b = bn[j], d = (a.x - b.x) ** 2 + (a.y - b.y) ** 2; if (d < L) { links.push([a, b]); bx.strokeStyle = `rgba(156,217,255,${(1 - d / L) * .45})`; bx.lineWidth = .8; bx.beginPath(); bx.moveTo(a.x, a.y); bx.lineTo(b.x, b.y); bx.stroke(); } }
+  if (!reduce && links.length && pulses.length < 6 && Math.random() < .06) { const [a, b] = links[Math.floor(Math.random() * links.length)]; pulses.push({a, b, t: 0}); }
+  pulses = pulses.filter((q) => { q.t += .025; if (q.t >= 1) return false; bx.fillStyle = 'rgba(255,212,119,.95)'; bx.beginPath(); bx.arc(q.a.x + (q.b.x - q.a.x) * q.t, q.a.y + (q.b.y - q.a.y) * q.t, 2.2, 0, 7); bx.fill(); return true; });
   for (const p of bn) { bx.fillStyle = p.g ? 'rgba(255,212,119,.8)' : 'rgba(156,217,255,.7)'; bx.beginPath(); bx.arc(p.x, p.y, p.r, 0, 7); bx.fill(); }
   if (!reduce && !document.hidden) requestAnimationFrame(bgDraw); }
 bgSize(); bgDraw(); addEventListener('resize', () => { bgSize(); if (reduce) bgDraw(); });
