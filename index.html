@@ -866,7 +866,9 @@ const views = ['explore', 'pocket', 'drop', 'you'];
 const count = document.createElement('span'); count.className = 'try-count'; count.hidden = true; tabs[1]?.append(count);
 tabs.forEach((tab, i) => tab.addEventListener('click', (e) => { if(!state.guided || i===3 || (i===2 && state.path!=="host"))return; e.preventDefault(); show(views[i]); }));
 
+const LIVE_DROP = 'https://cur8.4us.co/submit/#drop-box';
 function show(view) {
+  if (view === 'drop') { location.href = LIVE_DROP; return; }
   state.view = view;
   [pDetail, pPocket, pDrop, pYou].forEach((p) => p.classList.remove('is-open'));
   ({ detail: pDetail, pocket: pPocket, drop: pDrop, you: pYou })[view]?.classList.add('is-open');
@@ -970,10 +972,10 @@ const PATHS = {
   ],
 };
 const bar = document.createElement('div'); bar.className = 'try-bar';
-bar.innerHTML = `<span class="try-label">Try it right here</span><div class="try-paths" role="group" aria-label="Choose a path"><button type="button" data-path="go" aria-pressed="true">I'm going out</button><button type="button" data-path="host" aria-pressed="false">I'm hosting</button></div><p class="try-tip" aria-live="polite"></p><div class="try-progress" aria-hidden="true"></div>`;
+bar.innerHTML = `<span class="try-label">Try it right here</span><div class="try-paths" role="group" aria-label="Choose a path"><button type="button" data-path="go" aria-pressed="true">I'm going out</button><button type="button" data-path="host" aria-pressed="false">I'm hosting →</button></div><p class="try-tip" aria-live="polite"></p><div class="try-progress" aria-hidden="true"></div>`;
 phone.after(bar);
 const tip = bar.querySelector('.try-tip'), prog = bar.querySelector('.try-progress');
-bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { state.guided=true;state.path = b.dataset.path;setGuideTab(state.path==='host'); state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(state.path === 'host' ? 'drop' : 'explore'); });
+bar.querySelectorAll('[data-path]').forEach((b) => b.onclick = () => { if (b.dataset.path === 'host') { location.href = LIVE_DROP; return; } state.guided=true;state.path = b.dataset.path;setGuideTab(state.path==='host'); state.step = 0; bar.querySelectorAll('[data-path]').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(state.path === 'host' ? 'drop' : 'explore'); });
 function advance() {
   const steps = PATHS[state.path];
   while (state.step < steps.length && steps[state.step].done()) state.step++;
