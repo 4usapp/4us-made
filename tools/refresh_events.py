@@ -52,23 +52,25 @@ def save_flyer(ev):
 
 
 def slide(ev, img, featured):
+    if not re.fullmatch(r"evt_[a-zA-Z0-9_-]+", ev["id"]): raise ValueError("Invalid event ID")
+    event_id = ev["id"]
     t = html.escape(ev["title"].strip())
     w = html.escape(when(ev["_start"]))
     return f'''          <article class="phone-slide"{" data-featured" if featured else ""}>
             <div class="phone-card">
-              <a class="flyer-link" href="https://explore.4us.co/" aria-label="{t}. Explore events">
+              <a class="flyer-link" href="https://explore.4us.co/events/{event_id}" aria-label="{t}. Explore events">
                 <img src="{img}" alt="{t} flyer" draggable="false" loading="lazy" decoding="async">
               </a>
               <div class="flyer-actions" role="group" aria-label="Flyer actions">
-                <a href="https://explore.4us.co/" aria-label="Share · Open Explore">{ICON_SHARE}</a>
-                <a href="https://explore.4us.co/" aria-label="Save · Open Explore">{ICON_SAVE}</a>
-                <a href="https://explore.4us.co/" aria-label="Expand · Open Explore">{ICON_EXPAND}</a>
+                <a href="https://explore.4us.co/events/{event_id}" aria-label="Share · Open Explore">{ICON_SHARE}</a>
+                <a href="https://explore.4us.co/events/{event_id}" aria-label="Save · Open Explore">{ICON_SAVE}</a>
+                <a href="https://explore.4us.co/events/{event_id}" aria-label="Expand · Open Explore">{ICON_EXPAND}</a>
               </div>
             </div>
             <div class="phone-event">
               <h2 class="card-title">{t}</h2>
               <p>{w}</p>
-              <a href="https://explore.4us.co/" aria-label="Explore events from {t}">Details {ICON_NEXT}</a>
+              <a href="https://explore.4us.co/events/{event_id}" aria-label="Explore events from {t}">Details {ICON_NEXT}</a>
             </div>
           </article>'''
 

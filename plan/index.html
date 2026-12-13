@@ -51,10 +51,18 @@
   .pinbox{max-width:360px;margin:18vh auto 0;text-align:center}
   [hidden]{display:none!important}
 </style>
-</head>
-<body>
+<style>
+body nav.four-links{box-sizing:border-box;position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(8px,3vw,32px);width:100%;padding:10px 4px;background:#080f1e;font:600 clamp(12px,2.8vw,16px)/1.3 system-ui}
+body nav.four-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#9cd9ff;letter-spacing:0}
+body nav.four-links a:hover{text-decoration:underline}
+body nav.four-links:not(.four-foot) a:last-child,#get-app.four-app a{background:#ffc65a;color:#080f1e;border-radius:50px;padding:0 12px}
+body nav.four-foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#get-app.four-app{text-align:center;color:white;background:#080f1e;padding:40px 10px;scroll-margin-top:80px}
+#get-app.four-app a{display:inline-flex;align-items:center;min-height:48px;font:600 16px system-ui;text-decoration:none;margin:8px}
+</style></head>
+<body><nav class="four-links" aria-label="4Us sites"><a href="https://made.4us.co/">Home</a><a href="https://explore.4us.co/">Explore</a><a href="https://curate.4us.co/">Hosting</a><a href="https://made.4us.co/#get-app">Get the app</a></nav>
 <div class="wrap">
-  <header><img src="/img/6370b8c1b9.webp" alt="4Us"><b>4Us <span>Plan</span></b><span style="width:34px"></span></header>
+  <header><a href="https://made.4us.co/"><img src="/img/6370b8c1b9.webp" alt="4Us"></a><b>4Us <span>Plan</span></b><span style="width:34px"></span></header>
 
   <section id="pinBox" class="pinbox card" hidden>
     <p>Enter your Drop PIN once. It stays saved on this phone.</p>
@@ -171,5 +179,5 @@ let sx=null; document.addEventListener('touchstart',e=>{ if(e.target.closest('te
 document.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>70){ dx<0?$('next').click():$('prev').click(); } },{passive:true});
 show();
 </script>
-</body>
+<nav class="four-links four-foot" aria-label="Footer"><a href="https://made.4us.co/">Home</a><a href="https://explore.4us.co/">Explore</a><a href="https://made.4us.co/privacy/">Privacy</a><a href="https://made.4us.co/terms/">Terms</a><a href="mailto:info@4us.co">Contact</a></nav></body>
 </html>
