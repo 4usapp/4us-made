@@ -4,63 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="4Us Hub">
 <meta name="theme-color" content="#080F1E">
 <title>4Us Hub</title>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/hub/hub-icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/hub/hub-icon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/hub/hub-icon-512.png">
 <style>
-  :root{--ice:#9CD9FF;--gold:#FFC65A;--navy:#080F1E;--line:rgba(156,217,255,.22)}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;color:#F5F8FF;font:16px/1.4 -apple-system,system-ui,sans-serif;
-    background:radial-gradient(900px 520px at 8% -120px,rgba(255,198,90,.14),transparent 70%),radial-gradient(900px 600px at 100% 110%,rgba(34,140,255,.18),transparent 70%),var(--navy);
-    padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 24px)}
-  .wrap{max-width:460px;margin:0 auto}
-  header{display:flex;align-items:center;gap:10px;padding:16px 2px 6px}
-  header img{height:38px}
-  header b{font-size:22px}header b span{color:var(--gold)}
-  .sub{color:var(--ice);font-size:14px;margin:0 2px 14px}
-  h2{margin:18px 2px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  a.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:14px;border-radius:20px;text-decoration:none;color:#fff;
-    background:linear-gradient(180deg,rgba(22,36,66,.92),rgba(10,16,32,.94));border:1px solid var(--line)}
-  a.tile:active{transform:scale(.98)}
-  a.tile .ic{font-size:22px;line-height:1}
-  a.tile b{font-size:17px;margin-top:10px}
-  a.tile span{font-size:12.5px;color:var(--ice)}
-  a.tile.wide{grid-column:1/-1;min-height:86px;flex-direction:row;align-items:center;gap:14px}
-  a.tile.wide b{margin-top:0}
-  a.tile.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-  a.tile.gold span{color:rgba(8,15,30,.75)}
-  .tip{margin:18px 2px 0;font-size:13px;color:rgba(245,248,255,.7)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#080F1E;color:#eef4ff;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
+img{width:120px;height:120px;border-radius:28px}
+a{background:#FFC65A;color:#1b1404;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:14px}
+p{color:#8ea3c7;font-size:13px;margin:0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><img src="/img/6370b8c1b9.webp" alt="4Us"><b>4Us <span>Hub</span></b></header>
-  <p class="sub">Everything you run 4Us from, in one place.</p>
-
-  <a class="tile wide gold" href="https://script.google.com/a/macros/4us.co/s/AKfycbx_ukwl2poQ9aD-eVGdVl5HKFEZ12YGFUhFjcEzQA43AR9PsTENuVCmMHMnD3of1Ql-_A/exec?approve=1" target="_blank" rel="noopener">
-    <span class="ic">✓</span><div><b>Approvals</b><br><span>Approve, skip or remove events waiting for review</span></div></a>
-
-  <h2>Every day</h2>
-  <div class="grid">
-    <a class="tile" href="/plan/"><span class="ic">◆</span><div><b>Plan</b><br><span>Today's posts: edit, hold, move</span></div></a>
-    <a class="tile" href="/drop/"><span class="ic">⇩</span><div><b>Drop</b><br><span>Drop flyers and event links</span></div></a>
-    <a class="tile" href="https://claude.ai/artifact/ST6K5QYa3vS4W5RjYL69b5" target="_blank" rel="noopener"><span class="ic">▤</span><div><b>Dashboard</b><br><span>Downloads, socials, events live</span></div></a>
-    <a class="tile" href="https://docs.google.com/spreadsheets/d/1CUoGrtaQySl5y8EiC8pXx02AwDK1T_7QqWMPf0Comm0/edit" target="_blank" rel="noopener"><span class="ic">≡</span><div><b>Event log</b><br><span>What went live, what's held</span></div></a>
-  </div>
-
-  <h2>Check</h2>
-  <div class="grid">
-    <a class="tile" href="https://explore.4us.co" target="_blank" rel="noopener"><span class="ic">◎</span><div><b>Explore</b><br><span>The live site</span></div></a>
-    <a class="tile" href="https://business.facebook.com/latest/home" target="_blank" rel="noopener"><span class="ic">ⓜ</span><div><b>Meta</b><br><span>Instagram, Facebook, ads</span></div></a>
-    <a class="tile" href="https://appstoreconnect.apple.com/apps/6740416497/distribution" target="_blank" rel="noopener"><span class="ic"></span><div><b>App Store</b><br><span>Review status, release</span></div></a>
-    <a class="tile" href="https://play.google.com/console" target="_blank" rel="noopener"><span class="ic">▶</span><div><b>Google Play</b><br><span>Android app</span></div></a>
-  </div>
-
-  <p class="tip">Add this page to your home screen: tap Share, then "Add to Home Screen." Plan and Drop use your Drop PIN; Approvals and the Event log open when you're signed in as info@4us.co.</p>
-</div>
+<img src="/hub/hub-icon-512.png" alt="">
+<a id="go" href="https://script.google.com/a/macros/4us.co/s/AKfycbyKIlOUJTB47n6oy9-Szp_XxxonNxfMC8bk1sL6InNqrBrmbPoZGT5Jmo02o7NbZJKC3Q/exec">Open 4Us Hub</a>
+<p>To add it to your home screen: Share → Add to Home Screen.</p>
+<script>
+// Opened from the home-screen icon (saved as /hub/?go): go straight in.
+// Opened normally: stay here, and quietly mark the address so the saved icon goes straight in next time.
+if (/[?&]go\b/.test(location.search) || window.navigator.standalone) location.replace(document.getElementById('go').href);
+else history.replaceState(null, '', location.pathname + '?go');
+</script>
 </body>
 </html>
