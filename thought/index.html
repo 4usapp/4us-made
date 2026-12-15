@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="4Us Thought">
+<meta name="theme-color" content="#080F1E">
+<title>4Us Thought</title>
+<link rel="apple-touch-icon" href="/thought/thought-icon-180.png">
+<link rel="icon" href="/thought/thought-icon-32.png">
+<style>
+:root{--navy:#080F1E;--ice:#9CD9FF;--gold:#FFC65A;--ink:#F5F8FF;--mut:#BDCEE1;--line:rgba(156,217,255,.25);--glass:rgba(23,44,67,.88)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  background:radial-gradient(700px 520px at 50% 34%,rgba(34,110,210,.30),transparent 70%),radial-gradient(600px 400px at 10% -80px,rgba(255,198,90,.12),transparent 70%),var(--navy);
+  display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 22px)}
+header{width:100%;max-width:460px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px}header b span{color:var(--gold)}
+.who{color:var(--mut);font-size:14px;background:none;border:0;padding:10px 4px}
+main{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#mic{width:190px;height:190px;border-radius:50%;border:1.5px solid rgba(255,198,90,.6);font-size:84px;line-height:1;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,rgba(215,238,255,.28),rgba(23,44,67,.92) 62%);box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+#mic.on{border-color:var(--gold);animation:pulse 1.3s infinite}
+#mic:active{transform:scale(.96)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,198,90,.55),0 20px 60px rgba(0,0,0,.55)}100%{box-shadow:0 0 0 34px rgba(255,198,90,0),0 20px 60px rgba(0,0,0,.55)}}
+#status{font-size:18px;font-weight:600;text-align:center;min-height:26px}
+#said{width:100%;min-height:96px;max-height:40vh;overflow:auto;padding:14px 16px;border-radius:20px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:17px/1.45 inherit;resize:none}
+#said:empty::before{content:attr(data-ph);color:var(--mut)}
+.row{display:flex;gap:10px;width:100%}
+.btn{flex:1;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 16px -apple-system,system-ui,sans-serif}
+.gold{background:linear-gradient(145deg,#FFE9B0 0%,#F6C863 36%,#DE9E36 74%,#F2C468 100%);color:#211706;border:0}
+.hide{display:none!important}
+#setup{width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px}
+#setup h1{margin:6px 0 0;font-size:26px}
+#setup p{margin:0;color:var(--mut)}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input,select{height:52px;border-radius:14px;border:1px solid var(--line);background:#0B1324;color:var(--ink);padding:0 14px;font-size:16px}
+.tip{color:var(--mut);font-size:14px;text-align:center}
+a{color:var(--ice)}
+@media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
+</style>
+</head>
+<body>
+<header><b>4Us <span>Thought</span></b><button class="who" id="whoBtn" type="button">Settings</button></header>
+
+<section id="setup" class="hide" aria-label="Set up">
+  <h1>Set up this phone</h1>
+  <p>One time only. Your key stays on this phone.</p>
+  <label>Your name<select id="sName"><option>Radha</option><option>Josh</option><option>Shotta</option></select></label>
+  <label>Your thought key<input id="sKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key"></label>
+  <label>4Us address (Pi Bridge web app)<input id="sUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <button class="btn gold" id="sSave" type="button">Save</button>
+  <p class="tip">Then tap Share, then Add to Home Screen, for a one-tap 💭.</p>
+</section>
+
+<main id="app" class="hide">
+  <button id="mic" type="button" aria-label="Tap and talk">💭</button>
+  <div id="status" aria-live="polite">Tap and talk</div>
+  <div id="said" contenteditable="true" role="textbox" aria-label="What you said" data-ph="Your thought shows up here. You can also type."></div>
+  <div class="row"><button class="btn" id="clear" type="button">Clear</button><button class="btn gold" id="send" type="button">Drop it in</button></div>
+  <p class="tip">It saves by itself when you stop talking.</p>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+let rec = null, saving = false, heard = '';
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function ready(){ return store.get('t_key') && /^https:\/\/script\.google\.com\/.+\/exec$/.test(store.get('t_url')); }
+function show(){
+  const ok = ready();
+  $('setup').classList.toggle('hide', ok); $('app').classList.toggle('hide', !ok);
+  $('whoBtn').textContent = ok ? (store.get('t_name') || 'Settings') + ' · Settings' : 'Settings';
+  if (!ok) { $('sName').value = store.get('t_name') || 'Radha'; $('sUrl').value = store.get('t_url'); }
+}
+function status(t){ $('status').textContent = t; }
+
+async function save(){
+  const text = $('said').innerText.trim();
+  if (!text || saving) return;
+  saving = true; status('Saving…');
+  try {
+    await fetch(store.get('t_url') + '?action=thought', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ k: store.get('t_key'), text }) });
+    $('said').textContent = ''; heard = ''; status('Saved to the Brain Dump ✓');
+    setTimeout(() => { if (!rec) status('Tap and talk'); }, 2500);
+  } catch (e) { status('Couldn’t save. Check your signal and tap Drop it in.'); }
+  saving = false;
+}
+
+function listen(){
+  if (rec) { rec.stop(); return; }
+  if (!SR) { $('said').focus(); status('Tap the 🎤 on your keyboard, then Drop it in.'); return; }
+  try {
+    const r = new SR(); r.lang = 'en-US'; r.continuous = false; r.interimResults = true;
+    const base = $('said').innerText.trim();
+    r.onresult = e => { let t = ''; for (const res of e.results) t += res[0].transcript; heard = t; $('said').textContent = (base ? base + ' ' : '') + t; };
+    r.onerror = e => { rec = null; $('mic').classList.remove('on');
+      status(/not-allowed|service/.test(e.error) ? 'Voice is off for this page. Tap the box and use the 🎤 on your keyboard.' : 'Didn’t catch that. Tap 💭 to try again.'); };
+    r.onend = () => { const got = heard; rec = null; $('mic').classList.remove('on'); if (got.trim()) save(); else if (!saving) status('Tap and talk'); };
+    heard = ''; r.start(); rec = r; $('mic').classList.add('on'); status('Listening…');
+  } catch (e) { $('said').focus(); status('Tap the 🎤 on your keyboard, then Drop it in.'); }
+}
+
+$('mic').addEventListener('click', listen);
+$('send').addEventListener('click', save);
+$('clear').addEventListener('click', () => { $('said').textContent = ''; status('Tap and talk'); });
+$('whoBtn').addEventListener('click', () => { $('setup').classList.remove('hide'); $('app').classList.add('hide'); $('sName').value = store.get('t_name') || 'Radha'; $('sUrl').value = store.get('t_url'); });
+$('sSave').addEventListener('click', () => {
+  const k = $('sKey').value.trim() || store.get('t_key'), u = $('sUrl').value.trim();
+  if (!k) { $('sKey').focus(); return; }
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)) { $('sUrl').focus(); return; }
+  store.set('t_name', $('sName').value); store.set('t_key', k); store.set('t_url', u); $('sKey').value = ''; show();
+});
+show();
+}
+</script>
+</body>
+</html>
