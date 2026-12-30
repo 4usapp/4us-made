@@ -103,6 +103,32 @@ def write_presenters(events):
     print(f"presenter page: {len(rows)} events")
 
 
+SB = "https://gcjzdqdzbodxauoafsib.supabase.co/rest/v1/events"
+SB_KEY = "sb_publishable_RaOkJKsAoqUbhi4ZqEogRw_gMptuEcr"  # public read-only key (the app ships it too)
+
+
+def supabase_events():
+    """Read-only fallback: the same public events Explore shows, straight from the database."""
+    now = datetime.now(timezone.utc)
+    q = ("?select=id,title,starts_at,venue,address,external_link,image_url,description"
+         "&status=eq.published&visibility=eq.public&starts_at=gte." + now.strftime("%Y-%m-%dT%H:%M:%SZ") +
+         "&order=starts_at&limit=2000")
+    req = urllib.request.Request(SB + q, headers={"apikey": SB_KEY, "User-Agent": "4Us-made-site-refresh"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = json.loads(r.read())
+    out = []
+    for e in rows:
+        try:
+            st = datetime.fromisoformat(e["starts_at"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        out.append({"id": e["id"], "title": e.get("title") or "", "startAt": st.isoformat(), "_start": st,
+                    "venue": e.get("venue") or "", "city": "", "ticketUrl": e.get("external_link") or "",
+                    "artwork": {"url": e.get("image_url") or ""}, "description": e.get("description") or ""})
+    print("read", len(out), "events from the database")
+    return out
+
+
 def main():
     page = open(PAGE, encoding="utf-8").read()
     if START not in page or END not in page:
@@ -110,7 +136,11 @@ def main():
     try:
         feed = json.loads(get(FEED))
     except Exception as e:
-        print("feed not readable, page left as is:", e)
+        print("feed not readable, home flyers left as is:", e)
+        try:
+            write_presenters(supabase_events())
+        except Exception as e2:
+            print("presenter page not updated:", e2)
         return
     now = datetime.now(timezone.utc)
     events = []
