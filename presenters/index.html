@@ -115,7 +115,7 @@ footer a{color:#8fb3d4}
 <footer>Made 4Us · Where culture connects · <a href="/privacy/">Privacy</a></footer>
 
 <div class="tray" id="tray"><div class="in">
-  <strong id="trayN">My lineup</strong><span class="sp"></span>
+  <strong id="trayN" data-w="mine" style="cursor:pointer;text-decoration:underline">My lineup</strong><span class="sp"></span>
   <button class="btn ghost" id="copy" type="button">Copy my list</button>
   <a class="btn gold" id="send" href="#">Send my picks</a>
 </div></div>
@@ -153,8 +153,8 @@ footer a{color:#8fb3d4}
 
   var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   var dayLA=function(d){return new Date(d.toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));};
-  var WHEN=[['weekend','This weekend (Thu–Sun)'],['7','Next 7 days'],['14','Next 14 days'],['all','Everything']];
-  function inWhen(e,w){var d=dayLA(e.s),t=dayLA(new Date());var days=(d-t)/864e5;
+  var WHEN=[['weekend','This weekend (Thu–Sun)'],['7','Next 7 days'],['14','Next 14 days'],['all','Everything'],['mine','My lineup ✓']];
+  function inWhen(e,w){if(w==='mine')return mine.indexOf(e.id)>=0;var d=dayLA(e.s),t=dayLA(new Date());var days=(d-t)/864e5;
     if(w==='7')return days<7; if(w==='14')return days<14; if(w==='all')return true;
     var dow=t.getDay();var fri=new Date(t);fri.setHours(0,0,0,0);fri.setDate(fri.getDate()+((4-dow+7)%7)-(dow===5?7:0)-(dow===6?7:0)-(dow===0?7:0));
     var mon=new Date(fri);mon.setDate(fri.getDate()+4);return d>=fri&&d<mon || (dow===0&&d.toDateString()===t.toDateString()) || (dow===6&&d<mon);}
