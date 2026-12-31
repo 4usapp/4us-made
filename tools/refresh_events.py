@@ -122,7 +122,7 @@ def supabase_events():
             st = datetime.fromisoformat(e["starts_at"].replace("Z", "+00:00"))
         except Exception:
             continue
-        out.append({"id": e["id"], "title": e.get("title") or "", "startAt": st.isoformat(), "_start": st,
+        out.append({"id": str(e["id"]), "title": e.get("title") or "", "startAt": st.isoformat(), "_start": st,
                     "venue": e.get("venue") or "", "city": "", "ticketUrl": e.get("external_link") or "",
                     "artwork": {"url": e.get("image_url") or ""}, "description": e.get("description") or ""})
     print("read", len(out), "events from the database")
